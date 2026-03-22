@@ -1,0 +1,2486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 10: Kinetics &amp; Equilibrium — Regents Review</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#e8f5e9;--card:#fff;--navy:#1a2744;--blue:#1b5e20;--blue-lt:#c8e6c9;
+  --green:#087f5b;--green-lt:#d3f9d8;--purple:#7048e8;--purple-lt:#e5dbff;
+  --orange:#d9480f;--orange-lt:#ffe8cc;--red:#c92a2a;--red-lt:#ffe3e3;
+  --teal:#0c8599;--teal-lt:#c5f6fa;--border:#c5d8c5;--text:#1e2a3a;--muted:#4a6741;
+  --r:14px;--rs:8px;
+}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* ── HEADER ── */
+header{position:relative;overflow:hidden;padding:32px 24px 28px;background:#0a1628;}
+.hdr-bg{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(135deg,#1a6e3c 0%,#0d4a2a 20%,#0a1628 45%),
+    linear-gradient(225deg,#2e7d32 0%,#1b5e20 30%,transparent 60%),
+    linear-gradient(45deg,#0f5132 0%,#145a32 50%,#0a1628 100%);
+  background-blend-mode:screen,screen,normal;
+}
+.hdr-orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;}
+.hdr-orb-1{width:340px;height:340px;background:#2e7d32;top:-120px;left:-60px;animation:drift1 8s ease-in-out infinite alternate;}
+.hdr-orb-2{width:280px;height:280px;background:#66bb6a;top:-80px;right:-40px;animation:drift2 10s ease-in-out infinite alternate;}
+.hdr-orb-3{width:220px;height:220px;background:#a5d6a7;bottom:-100px;left:38%;animation:drift3 12s ease-in-out infinite alternate;}
+@keyframes drift1{from{transform:translate(0,0) scale(1)} to{transform:translate(30px,20px) scale(1.1)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1)} to{transform:translate(-25px,15px) scale(1.08)}}
+@keyframes drift3{from{transform:translate(0,0) scale(1)} to{transform:translate(20px,-20px) scale(1.12)}}
+.hdr-inner{max-width:980px;margin:0 auto;position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.pill{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);border-radius:20px;padding:4px 14px;font-size:10.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#fff;margin-bottom:12px;}
+header h1{font-size:clamp(26px,4vw,42px);font-weight:800;color:#fff;letter-spacing:-1px;line-height:1.1;margin-bottom:6px;text-shadow:0 2px 20px rgba(0,0,0,.3);}
+header h1 .accent-gas{background:linear-gradient(90deg,#a5d6a7,#fff9c4,#c8e6c9,#e8f5e9);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 4s linear infinite;}
+@keyframes shimmer{to{background-position:200% center}}
+header p{font-size:13px;color:rgba(255,255,255,.72);font-weight:500;letter-spacing:.2px;}
+.hdr-right{text-align:right;flex-shrink:0;}
+.hdr-name{font-size:clamp(13px,2vw,16px);font-weight:800;color:#fff;letter-spacing:.3px;text-shadow:0 1px 12px rgba(0,0,0,.4);line-height:1.3;}
+.hdr-name-sub{font-size:11px;color:rgba(255,255,255,.6);font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-top:3px;}
+.hdr-badge-row{display:flex;gap:6px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap;}
+.hdr-badge{font-size:9.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.25);color:#fff;backdrop-filter:blur(4px);}
+.hdr-badge-1{background:rgba(102,187,106,.35);}
+.hdr-badge-2{background:rgba(255,213,79,.25);}
+.hdr-badge-3{background:rgba(165,214,167,.3);}
+
+nav{background:#fff;border-bottom:2px solid var(--border);position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.nav-inner{max-width:980px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 20px}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-btn{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;padding:15px 18px;border:none;background:none;color:var(--muted);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;transition:all .2s}
+.nav-btn:hover{color:#1b5e20}
+.nav-btn.active{color:#1b5e20;border-bottom-color:#1b5e20}
+.main{max-width:980px;margin:0 auto;padding:28px 20px 80px}
+.panel{display:none}.panel.active{display:block}
+.section-label{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin:28px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--border)}
+.section-label:first-child{margin-top:0}
+.law-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.05);overflow:hidden}
+.lc-header{display:flex;align-items:center;gap:12px;padding:16px 20px 14px;border-bottom:1px solid var(--border)}
+.badge{font-size:10.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:4px 11px;border-radius:20px;flex-shrink:0}
+.b-blue{background:var(--blue-lt);color:#1b5e20}.b-green{background:var(--green-lt);color:var(--green)}.b-purple{background:var(--purple-lt);color:var(--purple)}.b-orange{background:var(--orange-lt);color:var(--orange)}.b-red{background:var(--red-lt);color:var(--red)}.b-teal{background:var(--teal-lt);color:var(--teal)}
+.lc-title{font-size:15.5px;font-weight:800;color:var(--navy)}
+.lc-sub{font-size:12px;color:var(--muted);margin-top:1px}
+.lc-body{padding:18px 20px}
+.formula-bar{background:var(--blue-lt);border-left:4px solid #1b5e20;border-radius:0 var(--rs) var(--rs) 0;padding:10px 16px;margin-bottom:16px;display:inline-flex;align-items:center;gap:8px}
+.formula-bar span{font-family:'Space Mono',monospace;font-size:17px;font-weight:700;color:#1b5e20}
+.formula-bar small{font-size:11px;color:#1b5e20;opacity:.75}
+.body-text{font-size:13.5px;line-height:1.75;color:var(--text);margin-bottom:12px}
+.body-text b{color:var(--navy)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.info-box{background:var(--bg);border:1px solid var(--border);border-radius:var(--rs);padding:13px}
+.info-box h4{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.info-box p,.info-box li{font-size:13px;line-height:1.7;color:var(--text)}
+.info-box ul{padding-left:16px}
+.info-box li{margin-bottom:3px}
+.k{font-weight:700;color:var(--navy)}
+.rw-row{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rw-chip{font-size:12px;background:var(--blue-lt);color:var(--navy);border-radius:20px;padding:4px 12px;font-weight:600}
+.viz-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0}
+.viz-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--rs);overflow:hidden;cursor:zoom-in;transition:border-color .18s,transform .18s,box-shadow .18s}
+.viz-card:hover{border-color:#1b5e20;transform:translateY(-2px);box-shadow:0 6px 18px rgba(27,94,32,.15)}
+.viz-card svg{width:100%;display:block}
+.viz-cap{font-size:10.5px;color:var(--muted);padding:5px 10px 3px;text-align:center;font-weight:600;background:#fafbfd;border-top:1px solid var(--border)}
+.click-hint{display:block;font-size:9.5px;color:#1b5e20;font-style:italic;padding-bottom:5px}
+.viz-expanded{background:#fff;border:2.5px solid #1b5e20;border-radius:12px;padding:18px;margin:12px 0;position:relative;box-shadow:0 8px 32px rgba(27,94,32,.18);animation:popIn .22s ease}
+@keyframes popIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.viz-expanded svg{width:100%;height:auto;display:block;border-radius:6px}
+.close-expand{position:absolute;top:-12px;right:-12px;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;border:2px solid #fff;font-size:14px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.3);line-height:1}
+.close-expand:hover{background:var(--red)}
+.exp-cap{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;font-style:italic}
+.expand-note{font-size:10px;color:#1b5e20;margin-bottom:4px;font-style:italic}
+.dig-btn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;color:var(--purple);background:var(--purple-lt);border:1.5px solid var(--purple);border-radius:8px;padding:7px 16px;cursor:pointer;transition:all .18s}
+.dig-btn:hover,.dig-btn.open{background:var(--purple);color:#fff}
+.dig-panel{display:none;margin-top:14px;background:#faf8ff;border:1.5px solid var(--purple);border-radius:var(--rs);padding:16px 18px;animation:popIn .25s ease}
+.dig-panel.open{display:block}
+.dig-panel p{font-size:13px;line-height:1.8;color:#2d1f5e;margin-bottom:10px}
+.dig-panel p:last-child{margin-bottom:0}
+.dig-panel strong{color:var(--purple)}
+.tip{background:#fffbf0;border-left:4px solid var(--orange);border-radius:0 var(--rs) var(--rs) 0;padding:11px 14px;margin-top:14px;font-size:12.5px;line-height:1.7;color:#7c3400;}
+.tip strong:first-child{display:block;font-size:9.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--orange);margin-bottom:5px;}
+.tip p{font-size:12.5px;line-height:1.7;color:#7c3400}
+.tip-example{background:#fff3e0;border:1px solid #ffc987;border-radius:6px;padding:8px 12px;margin-top:8px;font-size:12.5px;color:#6d2f00;font-weight:500}
+.progress-tracker{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:16px 20px;margin-bottom:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.progress-tracker h3{font-size:13px;font-weight:800;color:var(--navy);white-space:nowrap}
+.pt-bar-wrap{flex:1;min-width:120px;background:var(--border);border-radius:10px;height:10px;overflow:hidden}
+.pt-bar-fill{height:100%;background:linear-gradient(90deg,#1b5e20,#43a047);border-radius:10px;transition:width .5s ease}
+.pt-label{font-size:12px;font-weight:700;color:#1b5e20;white-space:nowrap}
+.pt-badges{display:flex;gap:6px;flex-wrap:wrap}
+.pt-badge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;background:var(--green-lt);color:var(--green);border:1px solid #6ee7b7;opacity:.35;transition:opacity .3s}
+.pt-badge.done{opacity:1}
+.summary-card{background:linear-gradient(135deg,#1a2744 0%,#1b5e20 100%);border-radius:var(--r);padding:20px;margin-bottom:20px}
+.summary-card h2{font-size:14px;font-weight:800;color:rgba(255,255,255,.9);margin-bottom:14px}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.sum-row{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:9px 12px;display:flex;align-items:center;gap:10px}
+.sum-badge{font-size:9px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:2px 8px;border-radius:10px;white-space:nowrap;flex-shrink:0}
+.sum-formula{font-family:'Space Mono',monospace;font-size:12px;color:rgba(255,255,255,.9);font-weight:700}
+.sum-rel{font-size:10px;color:rgba(255,255,255,.55);margin-top:1px}
+.fc-wrap{max-width:700px;margin:0 auto}
+.fc-prog{background:var(--border);border-radius:10px;height:8px;overflow:hidden;margin-bottom:10px}
+.fc-prog-fill{height:100%;background:linear-gradient(90deg,#1b5e20,#43a047);border-radius:10px;transition:width .4s}
+.fc-count{text-align:center;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:16px}
+.fc-scene{perspective:1200px;margin-bottom:16px}
+.fc-card{width:100%;padding-bottom:56%;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,0,.2,1);cursor:pointer}
+.fc-card.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center}
+.fc-front{background:linear-gradient(145deg,#1a2744,#1b5e20);border:2.5px solid #43a047;box-shadow:0 8px 32px rgba(26,39,68,.35)}
+.fc-back{background:linear-gradient(145deg,#064e3b,#087f5b);border:2.5px solid #2f9e44;box-shadow:0 8px 32px rgba(6,78,59,.35);transform:rotateY(180deg)}
+.fc-lbl{font-size:9.5px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;border-radius:20px;padding:3px 13px;margin-bottom:14px}
+.fc-front .fc-lbl{color:#a5d6a7;background:rgba(165,214,167,.12);border:1px solid rgba(165,214,167,.3)}
+.fc-back .fc-lbl{color:#6ee7b7;background:rgba(110,231,183,.12);border:1px solid rgba(110,231,183,.3)}
+.fc-q{font-size:clamp(16px,2.5vw,22px);font-weight:800;color:#fff;line-height:1.4}
+.fc-a{font-size:clamp(13px,1.9vw,16px);color:#ecfdf5;line-height:1.8}
+.fc-a .form{font-family:'Space Mono',monospace;font-size:clamp(14px,2vw,17px);color:#6ee7b7;display:block;margin:8px 0;background:rgba(110,231,183,.1);padding:5px 12px;border-radius:6px;font-weight:700}
+.fc-hint{text-align:center;font-size:11px;color:var(--muted);font-style:italic;margin-bottom:12px}
+.fc-ctrls{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.fc-btn{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;padding:10px 22px;border-radius:8px;border:2px solid var(--border);background:#fff;color:var(--text);cursor:pointer;transition:all .18s}
+.fc-btn:hover{border-color:#1b5e20;color:#1b5e20}
+.fc-btn.pri{background:linear-gradient(135deg,#1b5e20,#43a047);color:#fff;border:none;box-shadow:0 4px 14px rgba(27,94,32,.3)}
+.fc-btn.pri:hover{box-shadow:0 6px 20px rgba(27,94,32,.45);transform:translateY(-1px)}
+.fc-badge{font-size:13px;font-weight:800;color:#1b5e20;background:var(--blue-lt);padding:6px 18px;border-radius:8px;min-width:80px;text-align:center}
+.fc-sort{display:none;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.fc-got{font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;font-weight:700;padding:8px 20px;border-radius:8px;border:2px solid var(--green);color:var(--green);background:var(--green-lt);cursor:pointer;transition:all .18s}
+.fc-got:hover{background:var(--green);color:#fff}
+.fc-still{font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;font-weight:700;padding:8px 20px;border-radius:8px;border:2px solid var(--orange);color:var(--orange);background:var(--orange-lt);cursor:pointer;transition:all .18s}
+.fc-still:hover{background:var(--orange);color:#fff}
+.fc-stats{display:flex;justify-content:center;gap:18px;font-size:12px;color:var(--muted);margin-bottom:10px}
+.fc-stats .gc{color:var(--green);font-weight:700}
+.fc-stats .lc{color:var(--orange);font-weight:700}
+.fc-drill-btn{font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;padding:7px 16px;border-radius:8px;border:2px solid var(--purple);background:var(--purple-lt);color:var(--purple);cursor:pointer;display:none;margin:0 auto}
+.fc-drill-btn.show{display:block}
+.fc-drill-btn:hover{background:var(--purple);color:#fff}
+.add-card{background:var(--purple-lt);border:2px dashed var(--purple);border-radius:var(--r);padding:18px;margin-top:18px}
+.add-card h4{font-size:13px;font-weight:800;color:var(--purple);margin-bottom:12px}
+.add-card input,.add-card textarea{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;padding:9px 12px;border:1.5px solid #d0bfff;border-radius:8px;background:#fff;color:var(--text);width:100%;margin-bottom:8px;resize:vertical;outline:none}
+.add-card textarea{min-height:60px}
+.add-card button{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;padding:9px 20px;border-radius:8px;border:none;background:var(--purple);color:#fff;cursor:pointer}
+.add-card button:hover{background:#5b21b6}
+.q-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.q-num{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#1b5e20;margin-bottom:8px}
+.q-txt{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:12px;line-height:1.55}
+.q-opts{display:flex;flex-direction:column;gap:7px}
+.q-opt{display:flex;align-items:flex-start;gap:10px;background:var(--bg);border:2px solid var(--border);border-radius:8px;padding:10px 14px;cursor:pointer;font-size:13px;color:var(--text);line-height:1.55;transition:all .15s;font-weight:500}
+.q-opt:hover{border-color:#1b5e20;background:var(--blue-lt);color:var(--navy)}
+.q-opt.correct{border-color:var(--green);background:var(--green-lt);color:var(--green)}
+.q-opt.wrong{border-color:var(--red);background:var(--red-lt);color:var(--red)}
+.q-opt.disabled{pointer-events:none}
+.opt-l{font-weight:800;font-size:12px;color:#1b5e20;min-width:18px;padding-top:1px}
+.q-fb{margin-top:10px;padding:11px 14px;border-radius:8px;font-size:13px;line-height:1.65;display:none}
+.q-fb.open{display:block}
+.q-fb.correct{background:var(--green-lt);border:1.5px solid #40c057;color:var(--green)}
+.q-fb.wrong{background:var(--red-lt);border:1.5px solid #fa5252;color:var(--red)}
+.quiz-actions{display:flex;gap:10px;justify-content:center;margin:16px 0;flex-wrap:wrap}
+.qbtn{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;padding:11px 28px;border-radius:8px;border:none;background:linear-gradient(135deg,#1b5e20,#43a047);color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(27,94,32,.3);transition:all .18s}
+.qbtn:hover{box-shadow:0 6px 20px rgba(27,94,32,.45);transform:translateY(-1px)}
+.qbtn.rst{background:linear-gradient(135deg,#555,#333);}
+.score-box{background:linear-gradient(135deg,#1a2744,#1b5e20);border-radius:var(--r);padding:24px;text-align:center;margin-top:20px;display:none}
+.score-box.open{display:block;animation:popIn .3s ease}
+.score-n{font-size:40px;font-weight:800;color:#fff;margin-bottom:8px}
+.score-m{font-size:14px;color:rgba(255,255,255,.8);font-weight:500;line-height:1.6}
+.math-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.math-lbl{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#1b5e20;margin-bottom:8px}
+.math-q{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:12px;line-height:1.55}
+.show-sol{font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;padding:8px 18px;border-radius:8px;border:2px solid #1b5e20;background:#fff;color:#1b5e20;cursor:pointer;transition:all .18s}
+.show-sol:hover{background:#1b5e20;color:#fff}
+.math-sol{display:none;margin-top:14px;background:#f1f8e9;border:1.5px solid #a5d6a7;border-radius:var(--rs);padding:16px}
+.math-sol.open{display:block;animation:popIn .25s ease}
+.math-steps{font-family:'Space Mono',monospace;font-size:12px;color:#2e7d32;line-height:2;white-space:pre-line}
+.math-ans{font-size:13px;font-weight:800;color:#1b5e20;margin-top:10px;padding-top:10px;border-top:1px solid #a5d6a7}
+.rt-box{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:18px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.rt-box h3{font-size:13px;font-weight:800;color:var(--navy);margin-bottom:12px}
+table.rt{width:100%;border-collapse:collapse;font-size:12.5px}
+table.rt th{background:#e8f5e9;font-weight:800;color:#1b5e20;padding:8px 10px;text-align:left;border:1px solid var(--border)}
+table.rt td{padding:8px 10px;border:1px solid var(--border);color:var(--text);vertical-align:top;line-height:1.5}
+table.rt tr:nth-child(even) td{background:#f9fbe7}
+.teacher-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.teacher-card h3{font-size:13px;font-weight:800;margin-bottom:12px}
+.misconception{margin-bottom:10px}
+.misconception h4{font-size:12.5px;font-weight:700;color:var(--red);margin-bottom:5px}
+.misconception p{font-size:13px;color:var(--text);line-height:1.65}
+.correction{margin-top:8px;background:#f0fff4;border-left:3px solid var(--green);padding:8px 12px;border-radius:0 6px 6px 0;font-size:12.5px;color:#064e3b;font-weight:600}
+.print-preview{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:24px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.print-preview h2{font-size:16px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.print-sub{font-size:11px;color:var(--muted);margin-bottom:16px}
+.print-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.print-row{background:#f8fffe;border:1px solid var(--border);border-radius:8px;padding:10px 12px}
+.print-row .pr-badge{font-size:9px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:2px 8px;border-radius:8px;margin-bottom:6px;display:inline-block}
+.print-row .pr-formula{font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.print-row .pr-desc{font-size:11px;color:var(--muted);line-height:1.5}
+.print-btn{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;padding:11px 28px;border-radius:8px;border:none;background:linear-gradient(135deg,#1b5e20,#43a047);color:#fff;cursor:pointer;margin-top:16px;display:block}
+.start-here{background:linear-gradient(135deg,#f1f8e9,#e8f5e9);border:1.5px solid #a5d6a7;border-radius:var(--r);padding:20px;margin-bottom:20px}
+.start-here-hdr{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.start-here-hdr span{font-size:9.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;padding:3px 12px;border-radius:20px;background:#1b5e20;color:#fff}
+.start-here-hdr strong{font-size:14px;font-weight:800;color:var(--navy)}
+.start-here ol{padding-left:20px}
+.start-here li{font-size:13px;line-height:1.8;color:var(--text);margin-bottom:6px}
+.start-here-close{font-size:13px;font-weight:700;color:#1b5e20;margin-top:12px;padding-top:12px;border-top:1px solid #c8e6c9}
+.sc-num{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#1b5e20;margin-bottom:8px}
+.scenario-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.scenario-text{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:12px;line-height:1.55}
+.sc-step-label{font-size:10.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin:10px 0 8px}
+.scenario-opts{display:flex;flex-wrap:wrap;gap:8px}
+.sc-opt{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;padding:9px 16px;border-radius:8px;border:2px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer;transition:all .15s}
+.sc-opt:hover{border-color:#1b5e20;background:var(--blue-lt);color:var(--navy)}
+.sc-opt.correct{border-color:var(--green);background:var(--green-lt);color:var(--green);pointer-events:none}
+.sc-opt.wrong{border-color:var(--red);background:var(--red-lt);color:var(--red);pointer-events:none}
+.sc-opt.disabled{pointer-events:none;opacity:.6}
+.sc-feedback{margin-top:10px;padding:10px 14px;border-radius:8px;font-size:13px;line-height:1.65;display:none}
+.sc-feedback.open{display:block}
+.sc-feedback.correct{background:var(--green-lt);border:1.5px solid #40c057;color:var(--green)}
+.sc-feedback.wrong{background:var(--red-lt);border:1.5px solid #fa5252;color:var(--red)}
+.sc-score{background:linear-gradient(135deg,#1a2744,#1b5e20);border-radius:var(--r);padding:24px;text-align:center;margin-top:20px;display:none}
+.sc-score.open{display:block;animation:popIn .3s ease}
+.sc-dir-wrap{margin-top:10px}
+/* ── LEVEL UP ── */
+.levelup-btn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;color:var(--teal);background:var(--teal-lt);border:1.5px solid var(--teal);border-radius:8px;padding:7px 16px;cursor:pointer;transition:all .18s;}
+.levelup-btn:hover,.levelup-btn.open{background:var(--teal);color:#fff;}
+.levelup-panel{display:none;margin-top:14px;background:#f0fefe;border:1.5px solid var(--teal);border-radius:var(--rs);padding:16px 18px;animation:popIn .25s ease;}
+.levelup-panel.open{display:block;}
+.levelup-panel-hdr{font-size:9.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;}
+.levelup-panel p{font-size:13px;line-height:1.8;color:#0c4a4e;margin-bottom:10px;}
+.levelup-panel p:last-child{margin-bottom:0;}
+.levelup-panel strong{color:var(--teal);}
+/* ── REAL WORLD BUTTON + PANEL ── */
+.rw-btn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;color:var(--orange);background:var(--orange-lt);border:1.5px solid var(--orange);border-radius:8px;padding:7px 16px;cursor:pointer;transition:all .18s;}
+.rw-btn:hover,.rw-btn.open{background:var(--orange);color:#fff;}
+.rw-panel{display:none;margin-top:10px;background:#fff8f2;border:1.5px solid var(--orange);border-radius:var(--rs);padding:14px 16px;animation:popIn .22s ease;}
+.rw-panel.open{display:block;}
+.rw-panel-hdr{font-size:9.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--orange);margin-bottom:10px;}
+.rw{display:flex;flex-wrap:wrap;gap:6px;}
+.tag{font-size:12px;font-weight:600;background:var(--orange-lt);color:#7c3400;border-radius:20px;padding:5px 14px;border:1px solid #ffc987;}
+/* ── FLOATING ACTION BUTTONS ── */
+.fab-group{position:fixed;bottom:24px;right:20px;display:flex;flex-direction:column;align-items:flex-end;gap:10px;z-index:9999;}
+.fab{width:48px;height:48px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 16px rgba(0,0,0,.22);transition:transform .18s,box-shadow .18s;flex-shrink:0;}
+.fab:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.28);}
+.fab-theme{background:linear-gradient(135deg,#1a2744,#1b5e20);}
+.fab-ref{background:linear-gradient(135deg,#d9480f,#e67700);width:auto;border-radius:24px;padding:0 16px;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#fff;height:40px;}
+.fab-ref:hover{transform:translateY(-2px);}
+/* ── DARK MODE ── */
+body.dark{--bg:#0f1a12;--card:#1a2e1c;--navy:#e8f5e9;--blue:#43a047;--blue-lt:#1b3a1e;--green-lt:#0d2e18;--purple-lt:#1e1430;--orange-lt:#2a1500;--red-lt:#2a0a0a;--teal-lt:#021a1e;--border:#2d4a30;--text:#d4ebd6;--muted:#7aaa7e;}
+body.dark header{background:#050e07;}
+body.dark nav{background:#111f13;border-color:#2d4a30;}
+body.dark .nav-btn{color:#7aaa7e;}
+body.dark .law-card,body.dark .math-card,body.dark .scenario-card,body.dark .teacher-card,body.dark .rt-box,body.dark .print-preview,body.dark .progress-tracker,body.dark .start-here,body.dark .q-card,body.dark .add-card{background:#1a2e1c;border-color:#2d4a30;}
+body.dark .info-box{background:#111f13;border-color:#2d4a30;}
+body.dark .summary-card{background:linear-gradient(135deg,#050e07,#0d2a10);}
+body.dark .tip{background:#1a1000;color:#ffd8a8;}
+body.dark .rw-panel{background:#1a0f00;}
+body.dark .dig-panel{background:#1a1030;}
+body.dark .levelup-panel{background:#001a1e;}
+body.dark .math-sol{background:#0d1f10;border-color:#2d4a30;}
+body.dark .math-steps{color:#a5d6a7;}
+body.dark .math-ans{color:#69db7c;}
+body.dark .show-sol{background:#1a2e1c;color:#43a047;border-color:#43a047;}
+body.dark svg{background:#111f13!important;}
+body.dark .score-box{background:linear-gradient(135deg,#050e07,#0d2a10);}
+body.dark table.rt th{background:#0d2a10;color:#a5d6a7;}
+body.dark table.rt td{color:#d4ebd6;}
+body.dark table.rt tr:nth-child(even) td{background:#111f13;}
+body.dark .fc-front{background:linear-gradient(145deg,#050e07,#0d2a10);}
+body.dark .q-opt{background:#111f13;border-color:#2d4a30;color:#d4ebd6;}
+body.dark .sc-opt{background:#111f13;border-color:#2d4a30;color:#d4ebd6;}
+@media(max-width:600px){.two-col,.print-grid{grid-template-columns:1fr}.fc-card{padding-bottom:70%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-bg"></div>
+  <div class="hdr-orb hdr-orb-1"></div>
+  <div class="hdr-orb hdr-orb-2"></div>
+  <div class="hdr-orb hdr-orb-3"></div>
+  <div class="hdr-inner">
+    <div class="hdr-left">
+      <div class="pill">NYS Chemistry Regents &mdash; Unit 10</div>
+      <h1>Kinetics &amp; <span class="accent-gas">Equilibrium</span></h1>
+      <p>Reaction rates, energy diagrams, entropy, and Le Chatelier's Principle</p>
+    </div>
+    <div class="hdr-right">
+      <div class="hdr-name">Dr. Sacrestano</div>
+      <div class="hdr-name" style="font-size:clamp(15px,2.2vw,19px)">Chemistry</div>
+      <div class="hdr-name-sub">Regents Review</div>
+      <div class="hdr-badge-row">
+        <span class="hdr-badge hdr-badge-1">Kinetics</span>
+        <span class="hdr-badge hdr-badge-2">Thermochemistry</span>
+        <span class="hdr-badge hdr-badge-3">Equilibrium</span>
+      </div>
+    </div>
+  </div>
+</header>
+<nav>
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showPanel('laws',this)">Key Concepts</button>
+    <button class="nav-btn" onclick="showPanel('flashcards',this)">Flashcards</button>
+    <button class="nav-btn" onclick="showPanel('identify',this)">Apply It</button>
+    <button class="nav-btn" onclick="showPanel('quiz',this)">Quiz</button>
+    <button class="nav-btn" onclick="showPanel('math',this)">PE Diagrams</button>
+    <button class="nav-btn" onclick="showPanel('stp',this)">Le Chatelier</button>
+    <button class="nav-btn" onclick="showPanel('ref',this)">Reference Tables</button>
+    <button class="nav-btn" onclick="showPanel('teacher',this)">Teacher Mode</button>
+    <button class="nav-btn" onclick="showPanel('print',this)">Print Cheat Sheet</button>
+  </div>
+</nav>
+<div class="main">
+
+<!-- ══════════════ KEY CONCEPTS PANEL ══════════════ -->
+<div class="panel active" id="panel-laws">
+  <div class="start-here">
+    <div class="start-here-hdr">
+      <span>Start Here</span>
+      <strong>How to Use This Page</strong>
+    </div>
+    <ol>
+      <li><b>Read each concept card.</b> This unit has BIG ideas — collision theory, PE diagrams, Le Chatelier's. Go one card at a time.</li>
+      <li><b>Click diagrams to expand them.</b> Potential energy diagrams are drawn-heavy on the Regents. Practice reading them here.</li>
+      <li><b>Watch for Regents Alerts.</b> Anywhere you see a tip box, that content is tested repeatedly — memorize it.</li>
+      <li><b>Hit the Quiz tab.</b> Answer 3–4 questions. Got them? You're solid. Missed some? Come back and re-read those cards.</li>
+    </ol>
+    <div class="start-here-close">You've got this. Kinetics and Equilibrium is all about patterns — once you see them, they stick. 💪</div>
+  </div>
+
+  <div class="progress-tracker" id="progressTracker">
+    <h3>Your Progress</h3>
+    <div class="pt-bar-wrap"><div class="pt-bar-fill" id="ptBar" style="width:0%"></div></div>
+    <span class="pt-label" id="ptLabel">0 / 8 topics reviewed</span>
+    <div class="pt-badges" id="ptBadges">
+      <span class="pt-badge" id="ptb-collision">Collision Theory</span>
+      <span class="pt-badge" id="ptb-factors">Rate Factors</span>
+      <span class="pt-badge" id="ptb-enthalpy">Enthalpy</span>
+      <span class="pt-badge" id="ptb-pediagram">PE Diagrams</span>
+      <span class="pt-badge" id="ptb-catalyst">Catalyst</span>
+      <span class="pt-badge" id="ptb-entropy">Entropy</span>
+      <span class="pt-badge" id="ptb-equilibrium">Equilibrium</span>
+      <span class="pt-badge" id="ptb-lechat">Le Chatelier</span>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <h2>Unit 10 At a Glance — Key Relationships</h2>
+    <div class="summary-grid">
+      <div class="sum-row"><span class="sum-badge" style="background:rgba(102,187,106,.35);color:#e8f5e9">Kinetics</span><div><div class="sum-formula">More collisions → Faster rate</div><div class="sum-rel">Effective collisions require energy + orientation</div></div></div>
+      <div class="sum-row"><span class="sum-badge" style="background:rgba(255,213,79,.35);color:#fff8e1">Enthalpy</span><div><div class="sum-formula">ΔH = H(prod) − H(react)</div><div class="sum-rel">Negative ΔH = exothermic; Positive ΔH = endothermic</div></div></div>
+      <div class="sum-row"><span class="sum-badge" style="background:rgba(165,214,167,.35);color:#e8f5e9">Table I</span><div><div class="sum-formula">Reverse rxn → flip sign of ΔH</div><div class="sum-rel">Reverse reaction changes exo to endo</div></div></div>
+      <div class="sum-row"><span class="sum-badge" style="background:rgba(100,181,246,.35);color:#e3f2fd">Ea</span><div><div class="sum-formula">Ea = peak − reactants</div><div class="sum-rel">Activation energy — minimum to start reaction</div></div></div>
+      <div class="sum-row"><span class="sum-badge" style="background:rgba(206,147,216,.35);color:#f3e5f5">Catalyst</span><div><div class="sum-formula">↓ Ea, no ΔH change</div><div class="sum-rel">Speeds reaction; not consumed; no shift</div></div></div>
+      <div class="sum-row"><span class="sum-badge" style="background:rgba(255,138,101,.35);color:#fbe9e7">Entropy</span><div><div class="sum-formula">S: solid < liquid < aq < gas</div><div class="sum-rel">Spontaneous = exo + increase in entropy</div></div></div>
+      <div class="sum-row"><span class="sum-badge" style="background:rgba(102,187,106,.35);color:#e8f5e9">Equilib.</span><div><div class="sum-formula">Rate(fwd) = Rate(rev)</div><div class="sum-rel">Dynamic — both reactions still happening</div></div></div>
+      <div class="sum-row"><span class="sum-badge" style="background:rgba(255,213,79,.35);color:#fff8e1">Le Chat.</span><div><div class="sum-formula">ADD → shift away; REMOVE → shift toward</div><div class="sum-rel">System resists stress to restore equilibrium</div></div></div>
+    </div>
+  </div>
+
+  <!-- ══ COLLISION THEORY ══ -->
+  <div class="section-label">Collision Theory &amp; Reaction Rate</div>
+  <div class="law-card">
+    <div class="lc-header">
+      <span class="badge b-blue">Collision Theory</span>
+      <div>
+        <div class="lc-title">Effective Collisions — How Reactions Happen</div>
+        <div class="lc-sub">Kinetics: study of the rate (speed) at which reactions occur</div>
+      </div>
+    </div>
+    <div class="lc-body">
+      <p class="body-text">For a chemical reaction to occur, reactant particles must <b>collide effectively</b>. Not all collisions work — a collision is only "effective" if it meets TWO conditions:</p>
+      <div class="two-col">
+        <div class="info-box">
+          <h4>Condition 1 — Energy</h4>
+          <p>Particles must collide with enough energy — at least equal to the <span class="k">activation energy (Ea)</span>. Too little energy = particles just bounce off.</p>
+        </div>
+        <div class="info-box">
+          <h4>Condition 2 — Orientation</h4>
+          <p>Particles must hit at the correct <span class="k">angle (orientation)</span>. A head-on collision where reactive ends meet — not a side swipe.</p>
+        </div>
+      </div>
+      <p class="body-text"><b>The key principle:</b> The more effective collisions per second, the <b>faster the reaction rate</b>. Anything that increases effective collisions = faster reaction.</p>
+      <div class="viz-row">
+        <div class="viz-card" onclick="openLB('svg-collision')">
+          <svg id="svg-collision" viewBox="0 0 280 160" xmlns="http://www.w3.org/2000/svg">
+            <rect width="280" height="160" fill="#f1f8e9"/>
+            <text x="140" y="18" text-anchor="middle" font-size="11" font-weight="bold" fill="#1b5e20">EFFECTIVE vs INEFFECTIVE COLLISIONS</text>
+            <!-- Effective -->
+            <text x="70" y="38" text-anchor="middle" font-size="9" fill="#2e7d32" font-weight="bold">EFFECTIVE ✓</text>
+            <circle cx="45" cy="75" r="16" fill="#66bb6a" opacity=".85"/>
+            <text x="45" y="79" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">A</text>
+            <circle cx="95" cy="75" r="16" fill="#42a5f5" opacity=".85"/>
+            <text x="95" y="79" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">B</text>
+            <line x1="61" y1="75" x2="79" y2="75" stroke="#e53935" stroke-width="2.5" marker-end="url(#arr)"/>
+            <line x1="79" y1="75" x2="61" y2="75" stroke="#1565c0" stroke-width="2.5"/>
+            <text x="70" y="108" text-anchor="middle" font-size="9" fill="#1b5e20">Proper angle + energy</text>
+            <text x="70" y="120" text-anchor="middle" font-size="9" fill="#1b5e20">→ REACTION OCCURS</text>
+            <!-- Ineffective -->
+            <text x="200" y="38" text-anchor="middle" font-size="9" fill="#c62828" font-weight="bold">INEFFECTIVE ✗</text>
+            <circle cx="175" cy="75" r="16" fill="#ef9a9a" opacity=".85"/>
+            <text x="175" y="79" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">A</text>
+            <circle cx="225" cy="62" r="16" fill="#90caf9" opacity=".85"/>
+            <text x="225" y="66" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">B</text>
+            <line x1="191" y1="72" x2="209" y2="65" stroke="#e53935" stroke-width="1.5" stroke-dasharray="4"/>
+            <text x="200" y="108" text-anchor="middle" font-size="9" fill="#c62828">Wrong orientation</text>
+            <text x="200" y="120" text-anchor="middle" font-size="9" fill="#c62828">→ NO REACTION</text>
+            <defs><marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#e53935"/></marker></defs>
+          </svg>
+          <div class="viz-cap">Collision requirements <span class="click-hint">click to enlarge</span></div>
+        </div>
+      </div>
+      <button class="rw-btn" onclick="toggleRW(this)">🌍 Real World</button>
+      <div class="rw-panel">
+        <div class="rw-panel-hdr">🌍 Real-World Connections</div>
+        <div class="rw">
+          <span class="tag">🔑 Lock + key analogy</span>
+          <span class="tag">💥 Car crash — speed + angle matter</span>
+          <span class="tag">🎯 Throwing darts — force + aim</span>
+        </div>
+      </div>
+      <div class="tip"><strong>Regents Alert</strong><p>The Regents asks: "What two factors determine if a collision is effective?" Answer: <b>proper energy</b> (≥ Ea) and <b>proper orientation</b>. Both must be true!</p></div>
+      <button class="dig-btn" onclick="toggleDig(this);markReviewed('collision')">+ Dig Deeper</button>
+      <div class="dig-panel">
+        <p><strong>Real talk:</strong> Imagine throwing a key at a lock. Even if you throw it hard enough (energy ✓), if the key hits sideways (orientation ✗), the door doesn't open. Reactions are the same — both conditions must be met simultaneously.</p>
+        <p>In a container of gas, particles are moving and colliding millions of times per second. Only a tiny fraction of those collisions are "effective." That's why increasing temperature or concentration has such a huge impact — you dramatically increase the chance of a perfect collision happening.</p>
+      </div>
+      <button class="levelup-btn" onclick="toggleLevelUp(this)">⬆ Level Up</button>
+      <div class="levelup-panel">
+        <div class="levelup-panel-hdr">⬆ Level Up — Think Deeper</div>
+        <p><strong>Why does orientation matter at the particle level?</strong> Chemical bonds form when electron clouds of two atoms overlap in just the right way. If molecules approach from the wrong angle, the reactive sites never line up — like trying to plug a USB cable in upside down. The electrons can't "find" each other to form new bonds.</p>
+        <p><strong>What if…?</strong> Two samples of the same gas are at the same temperature but one has twice the concentration. Would you expect exactly twice as many effective collisions? Why or why not?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 6 FACTORS ══ -->
+  <div class="law-card">
+    <div class="lc-header">
+      <span class="badge b-green">6 Factors</span>
+      <div>
+        <div class="lc-title">Factors Affecting Reaction Rate</div>
+        <div class="lc-sub">All 6 work by changing the number of effective collisions</div>
+      </div>
+    </div>
+    <div class="lc-body">
+      <p class="body-text">Each of these factors <b>increases the reaction rate</b> by increasing the number of effective collisions:</p>
+      <div class="two-col">
+        <div class="info-box">
+          <h4>1. Type of Reactant</h4>
+          <p><span class="k">Ionic in solution</span> = fast (already ions, ready to react). <span class="k">Covalent substances</span> = slower (must break bonds first).</p>
+        </div>
+        <div class="info-box">
+          <h4>2. Concentration ↑</h4>
+          <p>More particles in the same space = more collisions per second. Like more people in a hallway — more chance of bumping.</p>
+        </div>
+        <div class="info-box">
+          <h4>3. Temperature ↑</h4>
+          <p>Particles move faster AND collide harder. Both frequency AND energy of collisions increase. Biggest impact on rate.</p>
+        </div>
+        <div class="info-box">
+          <h4>4. Pressure ↑ (gases only)</h4>
+          <p>Squeezes gas particles closer together = more collisions. Only affects gases — not liquids or solids.</p>
+        </div>
+        <div class="info-box">
+          <h4>5. Surface Area ↑</h4>
+          <p>Breaking solid into smaller pieces exposes more particles for reaction. Powdered iron reacts faster than an iron bar.</p>
+        </div>
+        <div class="info-box">
+          <h4>6. Catalyst</h4>
+          <p>Lowers activation energy (Ea) so more particles have enough energy to react. Not consumed in the reaction. Reusable.</p>
+        </div>
+      </div>
+      <button class="rw-btn" onclick="toggleRW(this)">🌍 Real World</button>
+      <div class="rw-panel">
+        <div class="rw-panel-hdr">🌍 Real-World Connections</div>
+        <div class="rw">
+          <span class="tag">🔥 Higher temp = faster cooking</span>
+          <span class="tag">💊 Crushed pills dissolve faster</span>
+          <span class="tag">🚗 Catalytic converter</span>
+          <span class="tag">🫁 O₂ concentration in blood</span>
+        </div>
+      </div>
+      <div class="tip"><strong>Regents Trap</strong><p>Pressure only affects <b>gases</b>. If the question involves a solid or liquid reactant, pressure has no effect on rate. Also: a catalyst speeds up the reaction but <b>does NOT change ΔH</b> or the amount of product made.</p></div>
+      <button class="dig-btn" onclick="toggleDig(this);markReviewed('factors')">+ Dig Deeper</button>
+      <div class="dig-panel">
+        <p><strong>Temperature vs. Concentration — what's the difference?</strong> Both increase collisions, but temperature does something extra: it increases the <em>energy</em> of each collision, not just the frequency. That means temperature has a bigger impact on rate than concentration does. Doubling temperature can increase rate by way more than doubling concentration.</p>
+        <p><strong>Ionic vs. covalent reactants:</strong> When you dissolve NaCl, it instantly splits into Na⁺ and Cl⁻. Those ions are ready to react immediately — no bonds to break first. Covalent molecules like H₂ and I₂ must have their covalent bonds broken before atoms can rearrange — that takes more energy and time.</p>
+      </div>
+      <button class="levelup-btn" onclick="toggleLevelUp(this)">⬆ Level Up</button>
+      <div class="levelup-panel">
+        <div class="levelup-panel-hdr">⬆ Level Up — Think Deeper</div>
+        <p><strong>Why does surface area increase reaction rate?</strong> Think about a sugar cube vs. powdered sugar dissolving in water. The powder dissolves almost instantly. Explain at the particle level why breaking a solid into smaller pieces dramatically increases the number of particles available to collide with reactants.</p>
+        <p><strong>What if…?</strong> You have two identical reactions. In one, you double the temperature. In the other, you double the concentration. Which change has a greater effect on reaction rate, and why does temperature have a bigger impact than just increasing the collision frequency?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ ENTHALPY ══ -->
+  <div class="section-label">Energy Changes in Chemical Reactions</div>
+  <div class="law-card">
+    <div class="lc-header">
+      <span class="badge b-teal">Enthalpy (ΔH)</span>
+      <div>
+        <div class="lc-title">Heat of Reaction — Endothermic vs. Exothermic</div>
+        <div class="lc-sub">ΔH = H(products) − H(reactants)</div>
+      </div>
+    </div>
+    <div class="lc-body">
+      <div class="formula-bar"><span>ΔH = H<sub>products</sub> − H<sub>reactants</sub></span><small>enthalpy</small></div>
+      <div class="two-col">
+        <div class="info-box">
+          <h4>Endothermic (+ΔH)</h4>
+          <ul>
+            <li>Heat is <span class="k">absorbed</span> by reactants</li>
+            <li>Products have MORE energy than reactants</li>
+            <li>Energy written as a <span class="k">reactant</span>:<br>A + B + energy → C + D</li>
+            <li>Surroundings feel <span class="k">cooler</span></li>
+            <li>ΔH is <span class="k">positive (+)</span></li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h4>Exothermic (−ΔH)</h4>
+          <ul>
+            <li>Heat is <span class="k">released</span> as product</li>
+            <li>Products have LESS energy than reactants</li>
+            <li>Energy written as a <span class="k">product</span>:<br>A + B → C + D + energy</li>
+            <li>Surroundings feel <span class="k">warmer</span></li>
+            <li>ΔH is <span class="k">negative (−)</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="body-text"><b>Using Table I (NYS Reference Table):</b> The ΔH column tells you the heat of reaction. A (+) value = endothermic. A (−) value = exothermic. For a <b>reverse reaction</b>, flip the sign of ΔH.</p>
+      <button class="rw-btn" onclick="toggleRW(this)">🌍 Real World</button>
+      <div class="rw-panel">
+        <div class="rw-panel-hdr">🌍 Real-World Connections</div>
+        <div class="rw">
+          <span class="tag">🔥 Burning wood — exothermic</span>
+          <span class="tag">🌿 Photosynthesis — endothermic</span>
+          <span class="tag">🧊 Cold packs — endothermic</span>
+          <span class="tag">🤲 Hand warmers — exothermic</span>
+        </div>
+      </div>
+      <div class="tip"><strong>Regents Alert — Table I</strong><p>The bottom of Table I says "A minus sign indicates an exothermic reaction." If the reaction is reversed from what's in Table I, the sign of ΔH is also reversed. Example: if Table I shows ΔH = −571.6 kJ, the reverse reaction has ΔH = +571.6 kJ (endothermic).</p></div>
+      <button class="dig-btn" onclick="toggleDig(this);markReviewed('enthalpy')">+ Dig Deeper</button>
+      <div class="dig-panel">
+        <p><strong>Conservation of Energy in reactions:</strong> Energy is never created or destroyed. If a reaction releases energy as heat (exothermic), that energy had to come from somewhere — it was stored in the chemical bonds of the reactants. When those bonds break and new (stronger) bonds form in the products, the leftover energy is released as heat.</p>
+        <p><strong>Real examples:</strong> Burning wood is exothermic (releases heat). Photosynthesis is endothermic (absorbs light energy to make glucose). Cold packs use endothermic reactions; hand warmers use exothermic ones.</p>
+      </div>
+      <button class="levelup-btn" onclick="toggleLevelUp(this)">⬆ Level Up</button>
+      <div class="levelup-panel">
+        <div class="levelup-panel-hdr">⬆ Level Up — Think Deeper</div>
+        <p><strong>Why is bond breaking endothermic and bond forming exothermic?</strong> Breaking a bond requires energy input to pull atoms apart against attractive forces. Forming a bond releases energy as atoms "snap" together into a lower-energy arrangement. The sign of ΔH for a whole reaction reflects whether you spent more energy breaking bonds or got more energy back forming them.</p>
+        <p><strong>What if…?</strong> A reaction has ΔH = −200 kJ. If you doubled the amounts of all reactants, what would ΔH be for that larger reaction? What does this tell you about how ΔH relates to the coefficients in the balanced equation?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PE DIAGRAMS ══ -->
+  <div class="section-label">Potential Energy Diagrams</div>
+  <div class="law-card">
+    <div class="lc-header">
+      <span class="badge b-purple">PE Diagrams</span>
+      <div>
+        <div class="lc-title">Reading Potential Energy Diagrams</div>
+        <div class="lc-sub">Shows energy changes throughout a chemical reaction</div>
+      </div>
+    </div>
+    <div class="lc-body">
+      <p class="body-text">A PE diagram plots <b>potential (stored) energy</b> vs. reaction progress. You must be able to identify every labeled part and calculate ΔH and Ea from the diagram.</p>
+      <div class="viz-row">
+        <div class="viz-card" onclick="openLB('svg-exo-pe')">
+          <svg id="svg-exo-pe" viewBox="0 0 270 175" xmlns="http://www.w3.org/2000/svg">
+            <rect width="270" height="175" fill="#fff8f0"/>
+            <text x="135" y="14" text-anchor="middle" font-size="10" font-weight="bold" fill="#e65100">EXOTHERMIC (−ΔH)</text>
+            <!-- Axes -->
+            <line x1="30" y1="155" x2="250" y2="155" stroke="#555" stroke-width="1.5"/>
+            <line x1="30" y1="20" x2="30" y2="155" stroke="#555" stroke-width="1.5"/>
+            <text x="10" y="90" font-size="8" fill="#555" transform="rotate(-90,10,90)">Potential Energy (kJ)</text>
+            <text x="140" y="168" text-anchor="middle" font-size="8" fill="#555">Reaction Progress →</text>
+            <!-- Curve: reactants high, goes higher to peak, drops to lower products -->
+            <path d="M45,90 C80,90 95,30 120,30 C145,30 155,120 220,120" stroke="#e65100" stroke-width="2.5" fill="none"/>
+            <!-- Reactants level -->
+            <line x1="30" y1="90" x2="60" y2="90" stroke="#1565c0" stroke-width="1.5" stroke-dasharray="4"/>
+            <text x="20" y="93" font-size="7.5" fill="#1565c0">90</text>
+            <!-- Products level -->
+            <line x1="210" y1="120" x2="250" y2="120" stroke="#2e7d32" stroke-width="1.5" stroke-dasharray="4"/>
+            <text x="220" y="118" font-size="7.5" fill="#2e7d32">50</text>
+            <!-- Peak level -->
+            <line x1="30" y1="30" x2="125" y2="30" stroke="#c62828" stroke-width="1" stroke-dasharray="3"/>
+            <text x="20" y="33" font-size="7.5" fill="#c62828">200</text>
+            <!-- Labels -->
+            <text x="52" y="84" font-size="8" fill="#1565c0" font-weight="bold">Reactants</text>
+            <text x="218" y="115" font-size="8" fill="#2e7d32" font-weight="bold">Products</text>
+            <text x="127" y="25" font-size="8" fill="#c62828" font-weight="bold">★ Activated Complex</text>
+            <!-- Ea arrow -->
+            <line x1="75" y1="90" x2="75" y2="30" stroke="#c62828" stroke-width="1.5" marker-start="url(#arr2)" marker-end="url(#arr2)"/>
+            <text x="77" y="63" font-size="7.5" fill="#c62828">Ea=110</text>
+            <!-- ΔH arrow -->
+            <line x1="195" y1="90" x2="195" y2="120" stroke="#555" stroke-width="1.5" marker-start="url(#arr2)" marker-end="url(#arr2)"/>
+            <text x="197" y="109" font-size="7.5" fill="#555">ΔH=−40</text>
+            <defs><marker id="arr2" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 Z" fill="#555"/></marker></defs>
+          </svg>
+          <div class="viz-cap">Exothermic PE diagram <span class="click-hint">click to enlarge</span></div>
+        </div>
+        <div class="viz-card" onclick="openLB('svg-endo-pe')">
+          <svg id="svg-endo-pe" viewBox="0 0 270 175" xmlns="http://www.w3.org/2000/svg">
+            <rect width="270" height="175" fill="#f0f4ff"/>
+            <text x="135" y="14" text-anchor="middle" font-size="10" font-weight="bold" fill="#1565c0">ENDOTHERMIC (+ΔH)</text>
+            <line x1="30" y1="155" x2="250" y2="155" stroke="#555" stroke-width="1.5"/>
+            <line x1="30" y1="20" x2="30" y2="155" stroke="#555" stroke-width="1.5"/>
+            <text x="10" y="90" font-size="8" fill="#555" transform="rotate(-90,10,90)">Potential Energy (kJ)</text>
+            <text x="140" y="168" text-anchor="middle" font-size="8" fill="#555">Reaction Progress →</text>
+            <!-- Curve: reactants lower, peak high, products end higher than start -->
+            <path d="M45,120 C80,120 95,30 120,30 C145,30 155,75 220,75" stroke="#1565c0" stroke-width="2.5" fill="none"/>
+            <line x1="30" y1="120" x2="60" y2="120" stroke="#e65100" stroke-width="1.5" stroke-dasharray="4"/>
+            <text x="20" y="123" font-size="7.5" fill="#e65100">50</text>
+            <line x1="210" y1="75" x2="250" y2="75" stroke="#2e7d32" stroke-width="1.5" stroke-dasharray="4"/>
+            <text x="220" y="73" font-size="7.5" fill="#2e7d32">90</text>
+            <line x1="30" y1="30" x2="125" y2="30" stroke="#c62828" stroke-width="1" stroke-dasharray="3"/>
+            <text x="20" y="33" font-size="7.5" fill="#c62828">200</text>
+            <text x="52" y="130" font-size="8" fill="#e65100" font-weight="bold">Reactants</text>
+            <text x="218" y="70" font-size="8" fill="#2e7d32" font-weight="bold">Products</text>
+            <text x="127" y="25" font-size="8" fill="#c62828" font-weight="bold">★ Activated Complex</text>
+            <line x1="75" y1="120" x2="75" y2="30" stroke="#c62828" stroke-width="1.5" marker-start="url(#arr3)" marker-end="url(#arr3)"/>
+            <text x="77" y="78" font-size="7.5" fill="#c62828">Ea=150</text>
+            <line x1="195" y1="75" x2="195" y2="120" stroke="#555" stroke-width="1.5" marker-start="url(#arr3)" marker-end="url(#arr3)"/>
+            <text x="197" y="101" font-size="7.5" fill="#555">ΔH=+40</text>
+            <defs><marker id="arr3" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 Z" fill="#555"/></marker></defs>
+          </svg>
+          <div class="viz-cap">Endothermic PE diagram <span class="click-hint">click to enlarge</span></div>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="info-box">
+          <h4>Parts of Every PE Diagram</h4>
+          <ul>
+            <li><span class="k">Reactants</span> — starting energy level</li>
+            <li><span class="k">Products</span> — ending energy level</li>
+            <li><span class="k">Activated Complex (★)</span> — peak; highest energy, temporary</li>
+            <li><span class="k">Activation Energy (Ea)</span> — peak minus reactants</li>
+            <li><span class="k">ΔH</span> — products minus reactants</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h4>Key Formulas from Diagram</h4>
+          <p><span class="k">Ea = peak energy − reactant energy</span></p>
+          <p style="margin-top:8px"><span class="k">ΔH = product energy − reactant energy</span></p>
+          <p style="margin-top:8px">Exo: products <b>lower</b> → ΔH negative<br>Endo: products <b>higher</b> → ΔH positive</p>
+        </div>
+      </div>
+      <button class="rw-btn" onclick="toggleRW(this)">🌍 Real World</button>
+      <div class="rw-panel">
+        <div class="rw-panel-hdr">🌍 Real-World Connections</div>
+        <div class="rw">
+          <span class="tag">⛰️ Rolling a boulder uphill then down</span>
+          <span class="tag">🏋️ Lifting a weight — energy needed first</span>
+          <span class="tag">🎢 Roller coaster — peaks and valleys</span>
+        </div>
+      </div>
+      <div class="tip"><strong>Regents Alert</strong><p>The Regents <em>loves</em> PE diagrams. You must: (1) identify exo vs. endo from diagram shape, (2) calculate Ea and ΔH from given numbers, (3) draw a catalyst (lower peak, same reactant/product levels), (4) identify the activated complex at the peak.</p></div>
+      <button class="dig-btn" onclick="toggleDig(this);markReviewed('pediagram')">+ Dig Deeper</button>
+      <div class="dig-panel">
+        <p><strong>The activated complex</strong> is a temporary arrangement of atoms at the highest energy point — bonds from reactants are partially broken, and bonds in products are partially formed. It's unstable and lasts for an incredibly short time (femtoseconds). It can go either forward to products OR backward to reactants.</p>
+        <p><strong>Calculating from the diagram:</strong> If reactants = 40 kJ, products = 100 kJ, and peak = 170 kJ, then Ea = 170 − 40 = 130 kJ, and ΔH = 100 − 40 = +60 kJ (endothermic). The numbers given are ALWAYS the heights of the labeled levels — not distances between arrows.</p>
+      </div>
+      <button class="levelup-btn" onclick="toggleLevelUp(this)">⬆ Level Up</button>
+      <div class="levelup-panel">
+        <div class="levelup-panel-hdr">⬆ Level Up — Think Deeper</div>
+        <p><strong>Why does every reaction need activation energy, even exothermic ones?</strong> Even if a reaction releases energy overall, the reactants need an initial "push" to start breaking existing bonds before new ones can form. Explain why gasoline doesn't spontaneously combust at room temperature even though burning it is highly exothermic.</p>
+        <p><strong>What if…?</strong> Two reactions have the same ΔH = −100 kJ but very different activation energies (Ea = 20 kJ vs. Ea = 150 kJ). How would their reaction rates compare at room temperature? What does this tell you about the relationship between Ea and reaction rate?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CATALYST ══ -->
+  <div class="law-card">
+    <div class="lc-header">
+      <span class="badge b-orange">Catalyst</span>
+      <div>
+        <div class="lc-title">Effect of a Catalyst on the PE Diagram</div>
+        <div class="lc-sub">Lowers activation energy — speeds reaction without being consumed</div>
+      </div>
+    </div>
+    <div class="lc-body">
+      <p class="body-text">A catalyst provides an <b>alternate pathway</b> for the reaction with a <b>lower activation energy</b>. This means more particles have enough energy to react, so the reaction is faster.</p>
+      <div class="viz-row">
+        <div class="viz-card" onclick="openLB('svg-catalyst')">
+          <svg id="svg-catalyst" viewBox="0 0 280 175" xmlns="http://www.w3.org/2000/svg">
+            <rect width="280" height="175" fill="#f8f0ff"/>
+            <text x="140" y="14" text-anchor="middle" font-size="10" font-weight="bold" fill="#6a1b9a">CATALYST LOWERS Ea</text>
+            <line x1="30" y1="155" x2="260" y2="155" stroke="#555" stroke-width="1.5"/>
+            <line x1="30" y1="20" x2="30" y2="155" stroke="#555" stroke-width="1.5"/>
+            <!-- Original curve (solid) -->
+            <path d="M45,100 C70,100 85,25 115,25 C145,25 160,125 230,125" stroke="#1565c0" stroke-width="2" fill="none"/>
+            <!-- Catalyzed curve (dashed) -->
+            <path d="M45,100 C70,100 90,58 115,58 C140,58 160,125 230,125" stroke="#7b1fa2" stroke-width="2" fill="none" stroke-dasharray="6,3"/>
+            <!-- Reactants level -->
+            <line x1="30" y1="100" x2="55" y2="100" stroke="#e65100" stroke-width="1.5" stroke-dasharray="3"/>
+            <text x="36" y="96" font-size="7.5" fill="#e65100">Reactants</text>
+            <!-- Products level -->
+            <line x1="220" y1="125" x2="260" y2="125" stroke="#2e7d32" stroke-width="1.5" stroke-dasharray="3"/>
+            <text x="230" y="122" font-size="7.5" fill="#2e7d32">Products</text>
+            <!-- Original peak -->
+            <line x1="100" y1="25" x2="130" y2="25" stroke="#1565c0" stroke-width="1" stroke-dasharray="3"/>
+            <text x="132" y="28" font-size="7" fill="#1565c0">Original Ea</text>
+            <!-- Catalyzed peak -->
+            <line x1="100" y1="58" x2="130" y2="58" stroke="#7b1fa2" stroke-width="1" stroke-dasharray="3"/>
+            <text x="132" y="61" font-size="7" fill="#7b1fa2">Catalyzed Ea (lower)</text>
+            <!-- ΔH stays same -->
+            <line x1="245" y1="100" x2="245" y2="125" stroke="#555" stroke-width="1.5" marker-start="url(#arr4)" marker-end="url(#arr4)"/>
+            <text x="248" y="115" font-size="7" fill="#555">ΔH same</text>
+            <defs><marker id="arr4" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 Z" fill="#555"/></marker></defs>
+            <!-- Legend -->
+            <line x1="35" y1="145" x2="55" y2="145" stroke="#1565c0" stroke-width="2"/>
+            <text x="58" y="148" font-size="7.5" fill="#1565c0">Without catalyst</text>
+            <line x1="140" y1="145" x2="160" y2="145" stroke="#7b1fa2" stroke-width="2" stroke-dasharray="5,2"/>
+            <text x="163" y="148" font-size="7.5" fill="#7b1fa2">With catalyst</text>
+          </svg>
+          <div class="viz-cap">Catalyst effect on PE diagram <span class="click-hint">click to enlarge</span></div>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="info-box">
+          <h4>What a Catalyst DOES Change</h4>
+          <ul>
+            <li>Lowers activation energy (Ea)</li>
+            <li>Increases reaction rate (faster)</li>
+            <li>The PE diagram peak is lower</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h4>What a Catalyst Does NOT Change</h4>
+          <ul>
+            <li>ΔH (heat of reaction)</li>
+            <li>Reactant or product energy levels</li>
+            <li>Amount of product formed</li>
+            <li>Equilibrium position (no shift)</li>
+          </ul>
+        </div>
+      </div>
+      <button class="rw-btn" onclick="toggleRW(this)">🌍 Real World</button>
+      <div class="rw-panel">
+        <div class="rw-panel-hdr">🌍 Real-World Connections</div>
+        <div class="rw">
+          <span class="tag">🚗 Catalytic converter in cars</span>
+          <span class="tag">🧬 Enzymes in biology</span>
+          <span class="tag">⚗️ MnO₂ decomposes H₂O₂</span>
+        </div>
+      </div>
+      <div class="tip"><strong>Regents Alert</strong><p>A catalyst is NOT consumed in the reaction — it is regenerated. On a PE diagram, drawing a catalyst means drawing a <b>lower peak</b> (dashed line) while keeping reactants and products at the same levels. The ΔH of the reaction remains unchanged.</p></div>
+      <button class="dig-btn" onclick="toggleDig(this);markReviewed('catalyst')">+ Dig Deeper</button>
+      <div class="dig-panel">
+        <p><strong>Enzymes are biological catalysts.</strong> Every metabolic reaction in your body uses enzymes. Without them, reactions would be way too slow to sustain life. An enzyme like amylase breaks down starch in seconds — the uncatalyzed reaction would take thousands of years.</p>
+        <p><strong>In equilibrium:</strong> Adding a catalyst speeds up BOTH the forward and reverse reactions equally, so equilibrium is reached faster but the final concentration of reactants and products is unchanged. No shift in equilibrium position occurs.</p>
+      </div>
+      <button class="levelup-btn" onclick="toggleLevelUp(this)">⬆ Level Up</button>
+      <div class="levelup-panel">
+        <div class="levelup-panel-hdr">⬆ Level Up — Think Deeper</div>
+        <p><strong>How does a catalyst lower activation energy?</strong> A catalyst provides an alternative reaction pathway — a different sequence of bond-breaking and bond-forming steps that has a lower energy barrier. It's not that the catalyst makes particles "stronger"; it changes the route the reaction takes, like finding a mountain pass instead of climbing straight over the peak.</p>
+        <p><strong>What if…?</strong> If a catalyst lowers Ea from 120 kJ to 60 kJ, but ΔH stays at −80 kJ, draw and label what the new PE diagram would look like. How does the diagram change and what stays the same?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ ENTROPY ══ -->
+  <div class="section-label">Entropy &amp; Spontaneity</div>
+  <div class="law-card">
+    <div class="lc-header">
+      <span class="badge b-orange">Entropy (S)</span>
+      <div>
+        <div class="lc-title">Disorder, Spontaneity &amp; the 2nd Law</div>
+        <div class="lc-sub">Measure of randomness/disorder in a system</div>
+      </div>
+    </div>
+    <div class="lc-body">
+      <p class="body-text"><b>Entropy (S)</b> is a measure of the number of possible arrangements of particles — essentially, how disordered a system is. The more possible arrangements = higher entropy.</p>
+      <div class="viz-row">
+        <div class="viz-card" onclick="openLB('svg-entropy')">
+          <svg id="svg-entropy" viewBox="0 0 280 130" xmlns="http://www.w3.org/2000/svg">
+            <rect width="280" height="130" fill="#fffde7"/>
+            <text x="140" y="15" text-anchor="middle" font-size="10" font-weight="bold" fill="#e65100">ENTROPY INCREASES: solid → liquid → aq → gas</text>
+            <!-- Arrow -->
+            <line x1="20" y1="68" x2="260" y2="68" stroke="#e65100" stroke-width="2.5" marker-end="url(#arr5)"/>
+            <text x="140" y="62" text-anchor="middle" font-size="9" fill="#e65100">Increasing entropy (disorder) →</text>
+            <!-- Solid -->
+            <rect x="18" y="78" width="46" height="40" rx="4" fill="#90a4ae" opacity=".3" stroke="#546e7a"/>
+            <circle cx="30" cy="88" r="5" fill="#546e7a"/><circle cx="42" cy="88" r="5" fill="#546e7a"/><circle cx="54" cy="88" r="5" fill="#546e7a"/>
+            <circle cx="30" cy="100" r="5" fill="#546e7a"/><circle cx="42" cy="100" r="5" fill="#546e7a"/><circle cx="54" cy="100" r="5" fill="#546e7a"/>
+            <circle cx="30" cy="112" r="5" fill="#546e7a"/><circle cx="42" cy="112" r="5" fill="#546e7a"/><circle cx="54" cy="112" r="5" fill="#546e7a"/>
+            <text x="41" y="127" text-anchor="middle" font-size="8" fill="#546e7a">Solid (s)</text>
+            <!-- Liquid -->
+            <rect x="76" y="78" width="46" height="40" rx="4" fill="#42a5f5" opacity=".2" stroke="#1565c0"/>
+            <circle cx="88" cy="90" r="5" fill="#1565c0"/><circle cx="100" cy="95" r="5" fill="#1565c0"/>
+            <circle cx="113" cy="86" r="5" fill="#1565c0"/><circle cx="84" cy="104" r="5" fill="#1565c0"/>
+            <circle cx="105" cy="108" r="5" fill="#1565c0"/><circle cx="96" cy="113" r="5" fill="#1565c0"/>
+            <text x="99" y="127" text-anchor="middle" font-size="8" fill="#1565c0">Liquid (l)</text>
+            <!-- Aqueous -->
+            <rect x="134" y="78" width="46" height="40" rx="4" fill="#26c6da" opacity=".15" stroke="#00838f"/>
+            <circle cx="145" cy="88" r="5" fill="#00838f"/><circle cx="162" cy="82" r="4" fill="#4dd0e1"/>
+            <circle cx="155" cy="100" r="5" fill="#00838f"/><circle cx="170" cy="96" r="4" fill="#4dd0e1"/>
+            <circle cx="142" cy="110" r="4" fill="#4dd0e1"/><circle cx="168" cy="112" r="5" fill="#00838f"/>
+            <text x="157" y="127" text-anchor="middle" font-size="8" fill="#00838f">Aqueous (aq)</text>
+            <!-- Gas -->
+            <rect x="192" y="78" width="52" height="40" rx="4" fill="#a5d6a7" opacity=".2" stroke="#2e7d32"/>
+            <circle cx="200" cy="82" r="4" fill="#2e7d32"/><circle cx="225" cy="88" r="4" fill="#2e7d32"/>
+            <circle cx="210" cy="98" r="4" fill="#2e7d32"/><circle cx="238" cy="82" r="4" fill="#2e7d32"/>
+            <circle cx="197" cy="110" r="4" fill="#2e7d32"/><circle cx="235" cy="105" r="4" fill="#2e7d32"/>
+            <circle cx="218" cy="115" r="4" fill="#2e7d32"/>
+            <text x="218" y="127" text-anchor="middle" font-size="8" fill="#2e7d32">Gas (g)</text>
+            <defs><marker id="arr5" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#e65100"/></marker></defs>
+          </svg>
+          <div class="viz-cap">Entropy increases with increasing disorder <span class="click-hint">click to enlarge</span></div>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="info-box">
+          <h4>Entropy Order (low → high)</h4>
+          <p><b>Solid (s)</b> — most ordered, lowest entropy<br>
+          <b>Liquid (l)</b> — medium entropy<br>
+          <b>Aqueous (aq)</b> — dissolved, higher entropy<br>
+          <b>Gas (g)</b> — most disordered, highest entropy</p>
+        </div>
+        <div class="info-box">
+          <h4>Spontaneous Reactions</h4>
+          <p>A reaction is <span class="k">spontaneous</span> if it occurs on its own once initiated. Favored by:</p>
+          <ul>
+            <li><b>Exothermic</b> reactions (−ΔH)</li>
+            <li><b>Increase in entropy</b> (more disorder in products)</li>
+          </ul>
+        </div>
+      </div>
+      <button class="rw-btn" onclick="toggleRW(this)">🌍 Real World</button>
+      <div class="rw-panel">
+        <div class="rw-panel-hdr">🌍 Real-World Connections</div>
+        <div class="rw">
+          <span class="tag">🛁 Messy room gets messier on its own</span>
+          <span class="tag">🧂 Salt dissolving in water</span>
+          <span class="tag">💨 Perfume spreading through a room</span>
+          <span class="tag">🧊 Ice melting above 0°C</span>
+        </div>
+      </div>
+      <div class="tip"><strong>Regents Alert</strong><p>When identifying entropy changes: if a solid dissolves or a liquid becomes a gas, entropy <b>increases</b>. If a gas condenses or particles combine into fewer molecules, entropy <b>decreases</b>. Look at the phase labels in the equation!</p></div>
+      <button class="dig-btn" onclick="toggleDig(this);markReviewed('entropy')">+ Dig Deeper</button>
+      <div class="dig-panel">
+        <p><strong>2nd Law of Thermodynamics:</strong> The entropy of the universe always increases in spontaneous processes. This is why things naturally fall apart (high entropy) rather than spontaneously organize themselves. Your room gets messy on its own — it won't clean itself.</p>
+        <p><strong>Entropy and the number of gas molecules:</strong> If a reaction produces MORE moles of gas than it consumes, entropy increases. If it produces fewer gas moles, entropy decreases. For example: 2H₂O(l) → 2H₂(g) + O₂(g) produces 3 moles of gas from 0, so entropy increases significantly.</p>
+      </div>
+      <button class="levelup-btn" onclick="toggleLevelUp(this)">⬆ Level Up</button>
+      <div class="levelup-panel">
+        <div class="levelup-panel-hdr">⬆ Level Up — Think Deeper</div>
+        <p><strong>Why does entropy increase going from solid → gas?</strong> In a solid, particles are locked in fixed positions — only one possible arrangement. In a gas, particles fly freely in all directions — an enormous number of possible positions and velocities. More possible arrangements = higher entropy. This is why gases are thermodynamically "preferred" states when energy allows.</p>
+        <p><strong>What if…?</strong> Consider the reaction: CaCO₃(s) → CaO(s) + CO₂(g). Does entropy increase or decrease? What about: N₂(g) + 3H₂(g) → 2NH₃(g)? Explain your reasoning for each in terms of the number and phase of particles.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ EQUILIBRIUM ══ -->
+  <div class="section-label">Equilibrium</div>
+  <div class="law-card">
+    <div class="lc-header">
+      <span class="badge b-teal">Equilibrium</span>
+      <div>
+        <div class="lc-title">Chemical Equilibrium — Dynamic Balance</div>
+        <div class="lc-sub">Phase, solution, and chemical equilibrium</div>
+      </div>
+    </div>
+    <div class="lc-body">
+      <p class="body-text">At <b>equilibrium</b>, both the forward and reverse reactions are happening simultaneously at the <b>same rate</b>. Concentrations of reactants and products remain constant — but the system is <b>dynamic</b> (always moving).</p>
+      <div class="formula-bar"><span>Rate(forward) = Rate(reverse)</span><small>at equilibrium</small></div>
+      <div class="two-col">
+        <div class="info-box">
+          <h4>Types of Equilibrium</h4>
+          <ul>
+            <li><span class="k">Phase equilibrium:</span> liquid ⇌ gas in closed container (evaporation rate = condensation rate)</li>
+            <li><span class="k">Solution equilibrium:</span> saturated solution (dissolving rate = crystallization rate)</li>
+            <li><span class="k">Chemical equilibrium:</span> both forward and reverse reactions occurring at equal rates</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h4>Key Features</h4>
+          <ul>
+            <li>Written with a double arrow: ⇌</li>
+            <li>Concentrations are <b>constant</b> (not zero)</li>
+            <li>Reactions are still happening (<b>dynamic</b>)</li>
+            <li>Only possible in a <b>closed system</b></li>
+            <li>NOT "equal amounts" — rates are equal, not concentrations</li>
+          </ul>
+        </div>
+      </div>
+      <button class="rw-btn" onclick="toggleRW(this)">🌍 Real World</button>
+      <div class="rw-panel">
+        <div class="rw-panel-hdr">🌍 Real-World Connections</div>
+        <div class="rw">
+          <span class="tag">🍶 Sealed water bottle — phase equilibrium</span>
+          <span class="tag">🧂 Saturated salt solution</span>
+          <span class="tag">🫀 CO₂ in blood (carbonic acid equilibrium)</span>
+        </div>
+      </div>
+      <div class="tip"><strong>Regents Trap</strong><p>"At equilibrium, the concentrations of reactants and products are equal." — This is <b>FALSE</b>. At equilibrium, the <em>rates</em> of the forward and reverse reactions are equal. The concentrations remain constant, but they are NOT necessarily equal to each other.</p></div>
+      <button class="dig-btn" onclick="toggleDig(this);markReviewed('equilibrium')">+ Dig Deeper</button>
+      <div class="dig-panel">
+        <p><strong>Visualizing equilibrium:</strong> Imagine two ants carrying sand between two piles at the same rate. Both piles stay the same size — not because the ants stopped, but because they're moving at the same rate in opposite directions. Equilibrium is exactly like that — the "sizes" (concentrations) of reactants and products stay constant because both reactions proceed at the same rate.</p>
+        <p><strong>Phase equilibrium example:</strong> A sealed water bottle at room temperature. Water evaporates (liquid → gas) at the same rate that water condenses (gas → liquid). The amount of liquid stays constant — equilibrium!</p>
+      </div>
+      <button class="levelup-btn" onclick="toggleLevelUp(this)">⬆ Level Up</button>
+      <div class="levelup-panel">
+        <div class="levelup-panel-hdr">⬆ Level Up — Think Deeper</div>
+        <p><strong>Why can equilibrium only exist in a closed system?</strong> If a system is open, products can escape or reactants can be continuously added. In that case, the reverse reaction can never "catch up" — equilibrium is never reached. Explain using the phase equilibrium of water: why does water in an open glass evaporate completely, but a sealed bottle stays at equilibrium?</p>
+        <p><strong>What if…?</strong> For the reaction A ⇌ B, at equilibrium [A] = 0.2 M and [B] = 0.8 M. Is equilibrium "equal"? What does the fact that [B] > [A] tell you about the forward vs. reverse reaction rates at equilibrium? Which reaction is "favored"?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ LE CHATELIER ══ -->
+  <div class="section-label">Le Chatelier's Principle</div>
+  <div class="law-card">
+    <div class="lc-header">
+      <span class="badge b-red">Le Chatelier</span>
+      <div>
+        <div class="lc-title">Le Chatelier's Principle — Predicting Equilibrium Shifts</div>
+        <div class="lc-sub">System shifts to counteract any stress imposed on it</div>
+      </div>
+    </div>
+    <div class="lc-body">
+      <p class="body-text"><b>"If a stress (change) is imposed on a system at equilibrium, the equilibrium shifts in the direction that counteracts that stress."</b></p>
+      <div class="formula-bar"><span>ADD → shift AWAY &nbsp;|&nbsp; REMOVE → shift TOWARD</span></div>
+      <div class="two-col">
+        <div class="info-box">
+          <h4>Concentration Stress</h4>
+          <ul>
+            <li><span class="k">Add reactant</span> → shift right (→) toward products</li>
+            <li><span class="k">Remove reactant</span> → shift left (←) toward reactants</li>
+            <li><span class="k">Add product</span> → shift left (←) toward reactants</li>
+            <li><span class="k">Remove product</span> → shift right (→) toward products</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h4>Temperature Stress</h4>
+          <p>Treat heat as a reactant (endo) or product (exo):</p>
+          <ul>
+            <li><b>Exo reaction:</b> R → P + heat<br>↑ temp → shift left (←)<br>↓ temp → shift right (→)</li>
+            <li><b>Endo reaction:</b> R + heat → P<br>↑ temp → shift right (→)<br>↓ temp → shift left (←)</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h4>Pressure Stress (gases only)</h4>
+          <ul>
+            <li><span class="k">↑ Pressure</span> → shift toward side with <b>fewer</b> moles of gas</li>
+            <li><span class="k">↓ Pressure</span> → shift toward side with <b>more</b> moles of gas</li>
+            <li>Count coefficients of gaseous species only!</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h4>Catalyst — No Shift!</h4>
+          <p>Adding a catalyst speeds up both forward and reverse reactions equally. Equilibrium is reached faster but the <b>position does not shift</b>. Same final concentrations.</p>
+        </div>
+      </div>
+      <div class="viz-row">
+        <div class="viz-card" onclick="openLB('svg-lechat')">
+          <svg id="svg-lechat" viewBox="0 0 280 160" xmlns="http://www.w3.org/2000/svg">
+            <rect width="280" height="160" fill="#fff8f0"/>
+            <text x="140" y="15" text-anchor="middle" font-size="10" font-weight="bold" fill="#c62828">LE CHATELIER'S EXAMPLE</text>
+            <text x="140" y="28" text-anchor="middle" font-size="9" fill="#555">2CO(g) + O₂(g) ⇌ 2CO₂(g) + 566 kJ</text>
+            <!-- Table -->
+            <rect x="10" y="35" width="260" height="115" rx="6" fill="#fff" stroke="#ddd"/>
+            <!-- Header -->
+            <rect x="10" y="35" width="260" height="20" rx="6" fill="#e8f5e9" stroke="#ddd"/>
+            <text x="60" y="49" text-anchor="middle" font-size="8" font-weight="bold" fill="#1b5e20">Stress Applied</text>
+            <text x="155" y="49" text-anchor="middle" font-size="8" font-weight="bold" fill="#1b5e20">Direction of Shift</text>
+            <text x="235" y="49" text-anchor="middle" font-size="8" font-weight="bold" fill="#1b5e20">Effect</text>
+            <!-- Rows -->
+            <text x="60" y="65" text-anchor="middle" font-size="8" fill="#555">Add CO (reactant)</text>
+            <text x="155" y="65" text-anchor="middle" font-size="8" fill="#2e7d32" font-weight="bold">→ Forward (right)</text>
+            <text x="235" y="65" text-anchor="middle" font-size="8" fill="#2e7d32">More CO₂ made</text>
+            <line x1="10" y1="70" x2="270" y2="70" stroke="#eee"/>
+            <text x="60" y="83" text-anchor="middle" font-size="8" fill="#555">Remove CO₂ (product)</text>
+            <text x="155" y="83" text-anchor="middle" font-size="8" fill="#2e7d32" font-weight="bold">→ Forward (right)</text>
+            <text x="235" y="83" text-anchor="middle" font-size="8" fill="#2e7d32">More CO₂ made</text>
+            <line x1="10" y1="88" x2="270" y2="88" stroke="#eee"/>
+            <text x="60" y="101" text-anchor="middle" font-size="8" fill="#555">Increase temperature</text>
+            <text x="155" y="101" text-anchor="middle" font-size="8" fill="#c62828" font-weight="bold">← Reverse (left)</text>
+            <text x="235" y="101" text-anchor="middle" font-size="8" fill="#c62828">Less CO₂, more CO</text>
+            <line x1="10" y1="106" x2="270" y2="106" stroke="#eee"/>
+            <text x="60" y="119" text-anchor="middle" font-size="8" fill="#555">Increase pressure</text>
+            <text x="155" y="119" text-anchor="middle" font-size="8" fill="#2e7d32" font-weight="bold">→ Forward (right)</text>
+            <text x="235" y="119" text-anchor="middle" font-size="8" fill="#2e7d32">Less moles gas (2)</text>
+            <line x1="10" y1="124" x2="270" y2="124" stroke="#eee"/>
+            <text x="60" y="137" text-anchor="middle" font-size="8" fill="#555">Add catalyst</text>
+            <text x="155" y="137" text-anchor="middle" font-size="8" fill="#555" font-weight="bold">No shift</text>
+            <text x="235" y="137" text-anchor="middle" font-size="8" fill="#555">Faster equilib.</text>
+            <line x1="10" y1="142" x2="270" y2="142" stroke="#eee"/>
+            <text x="60" y="148" text-anchor="middle" font-size="7" fill="#888">(Reactant side: 2+1=3 moles gas; Product side: 2 moles gas)</text>
+          </svg>
+          <div class="viz-cap">Le Chatelier's shifts for 2CO + O₂ ⇌ 2CO₂ <span class="click-hint">click to enlarge</span></div>
+        </div>
+      </div>
+      <button class="rw-btn" onclick="toggleRW(this)">🌍 Real World</button>
+      <div class="rw-panel">
+        <div class="rw-panel-hdr">🌍 Real-World Connections</div>
+        <div class="rw">
+          <span class="tag">🌿 Haber Process — industrial NH₃ synthesis</span>
+          <span class="tag">🫁 Breathing — CO₂ / H₂CO₃ equilibrium</span>
+          <span class="tag">🥤 Soda carbonation under pressure</span>
+        </div>
+      </div>
+      <div class="tip"><strong>Regents Alert — Temperature</strong><p>Temperature is the trickiest stress. Remember: heat is treated like a substance. For <b>exothermic</b> reactions (heat on product side), increasing temperature means you're adding a "product" — shift LEFT. For <b>endothermic</b> (heat on reactant side), increasing temperature adds a "reactant" — shift RIGHT.</p></div>
+      <button class="dig-btn" onclick="toggleDig(this);markReviewed('lechat')">+ Dig Deeper</button>
+      <div class="dig-panel">
+        <p><strong>Real-world application — Haber Process:</strong> N₂(g) + 3H₂(g) ⇌ 2NH₃(g) + heat. To maximize ammonia production, industry uses high pressure (more gas moles on left), moderate temperature (balance between rate and yield), and a catalyst (iron). This is Le Chatelier's in real life — used to make fertilizer that feeds billions of people.</p>
+        <p><strong>Pressure and mole counting:</strong> For N₂ + 3H₂ ⇌ 2NH₃: left side has 1+3=4 moles of gas, right has 2. Increasing pressure → system shifts toward fewer moles of gas → shift right (toward products). Count ONLY gaseous species — solids and liquids don't count.</p>
+      </div>
+      <button class="levelup-btn" onclick="toggleLevelUp(this)">⬆ Level Up</button>
+      <div class="levelup-panel">
+        <div class="levelup-panel-hdr">⬆ Level Up — Think Deeper</div>
+        <p><strong>Why does the system "want" to counteract a stress?</strong> Le Chatelier's Principle is really a consequence of the system trying to return to the lowest free energy state. When a stress disturbs equilibrium, the reaction quotient Q no longer equals the equilibrium constant K. The system shifts to restore that balance — it's not "trying" to do anything, it's just thermodynamic math playing out.</p>
+        <p><strong>What if…?</strong> In the Haber Process, engineers remove NH₃ as it forms. Using Le Chatelier's Principle, explain why this increases overall yield of NH₃. Why might they also choose NOT to use the highest possible temperature, even though higher temperature increases reaction rate?</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end panel-laws -->
+
+<!-- ══════════════ FLASHCARDS PANEL ══════════════ -->
+<div class="panel" id="panel-flashcards">
+<div class="fc-wrap">
+  <div class="fc-prog"><div class="fc-prog-fill" id="fcBar" style="width:5%"></div></div>
+  <div class="fc-count" id="fcNum">Card 1 of 22</div>
+  <div class="fc-scene">
+    <div class="fc-card" id="fcCard" onclick="flipCard()">
+      <div class="fc-face fc-front"><div class="fc-lbl">Question</div><div class="fc-q" id="fcQ">Loading...</div></div>
+      <div class="fc-face fc-back"><div class="fc-lbl">Answer</div><div class="fc-a" id="fcA">Loading...</div></div>
+    </div>
+  </div>
+  <p class="fc-hint">Tap the card to flip &nbsp;&middot;&nbsp; Arrow keys to navigate &nbsp;&middot;&nbsp; Space to flip</p>
+  <div class="fc-ctrls">
+    <button class="fc-btn" onclick="prevCard()">Previous</button>
+    <span class="fc-badge" id="fcBadge">1 / 22</span>
+    <button class="fc-btn" onclick="nextCard()">Next</button>
+    <button class="fc-btn pri" onclick="shuffleCards()">Shuffle</button>
+  </div>
+  <div class="fc-sort" id="fcSortBtns">
+    <button class="fc-got" onclick="markCard('got')">Got It</button>
+    <button class="fc-still" onclick="markCard('learn')">Still Learning</button>
+  </div>
+  <div class="fc-stats">
+    <span>Got it: <span class="gc" id="gotCount">0</span></span>
+    <span>Still learning: <span class="lc" id="learnCount">0</span></span>
+    <span><button class="fc-drill-btn" id="drillBtn" onclick="drillWeak()">Drill Weak Cards (<span id="drillN">0</span>)</button></span>
+  </div>
+  <div class="add-card">
+    <h4>Add Your Own Card</h4>
+    <input type="text" id="newCardQ" placeholder="Question">
+    <textarea id="newCardA" placeholder="Answer"></textarea>
+    <button onclick="addCustomCard()">Add Card</button>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════ APPLY IT (SCENARIOS) PANEL ══════════════ -->
+<div class="panel" id="panel-identify">
+  <div class="section-label">Apply It — Identify the Concept &amp; Predict</div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Step 1: identify which concept applies. Step 2: predict the outcome.</p>
+
+  <div class="scenario-card" id="sc-card-0">
+    <div class="sc-num">Scenario 1 of 9</div>
+    <div class="scenario-text">A student increases the temperature of a reaction. What happens to the reaction rate?</div>
+    <div class="sc-step-label">Step 1 — Which factor is changing?</div>
+    <div class="scenario-opts" id="sc-opts-0">
+      <button class="sc-opt" onclick="checkScenario(0,this,'temperature')">Temperature</button>
+      <button class="sc-opt" onclick="checkScenario(0,this,'concentration')">Concentration</button>
+      <button class="sc-opt" onclick="checkScenario(0,this,'pressure')">Pressure</button>
+      <button class="sc-opt" onclick="checkScenario(0,this,'catalyst')">Catalyst</button>
+    </div>
+    <div class="sc-dir-wrap" id="sc-dir-0" style="display:none">
+      <div class="sc-step-label">Step 2 — What happens to the reaction rate?</div>
+      <div class="scenario-opts">
+        <button class="sc-opt" onclick="checkDirection(0,this,'increases')">Increases</button>
+        <button class="sc-opt" onclick="checkDirection(0,this,'decreases')">Decreases</button>
+        <button class="sc-opt" onclick="checkDirection(0,this,'no change')">No change</button>
+      </div>
+    </div>
+    <div class="sc-feedback" id="sc-fb-0"></div>
+  </div>
+
+  <div class="scenario-card" id="sc-card-1">
+    <div class="sc-num">Scenario 2 of 9</div>
+    <div class="scenario-text">The following reaction is at equilibrium: N₂(g) + 3H₂(g) ⇌ 2NH₃(g) + heat. More N₂ is added to the system. Which direction does equilibrium shift?</div>
+    <div class="sc-step-label">Step 1 — Which type of stress is applied?</div>
+    <div class="scenario-opts" id="sc-opts-1">
+      <button class="sc-opt" onclick="checkScenario(1,this,'concentration')">Concentration change</button>
+      <button class="sc-opt" onclick="checkScenario(1,this,'temperature')">Temperature change</button>
+      <button class="sc-opt" onclick="checkScenario(1,this,'pressure')">Pressure change</button>
+      <button class="sc-opt" onclick="checkScenario(1,this,'catalyst')">Catalyst added</button>
+    </div>
+    <div class="sc-dir-wrap" id="sc-dir-1" style="display:none">
+      <div class="sc-step-label">Step 2 — Which direction does equilibrium shift?</div>
+      <div class="scenario-opts">
+        <button class="sc-opt" onclick="checkDirection(1,this,'forward')">Forward → (right, more products)</button>
+        <button class="sc-opt" onclick="checkDirection(1,this,'reverse')">Reverse ← (left, more reactants)</button>
+        <button class="sc-opt" onclick="checkDirection(1,this,'no shift')">No shift</button>
+      </div>
+    </div>
+    <div class="sc-feedback" id="sc-fb-1"></div>
+  </div>
+
+  <div class="scenario-card" id="sc-card-2">
+    <div class="sc-num">Scenario 3 of 9</div>
+    <div class="scenario-text">A PE diagram shows reactants at 40 kJ, products at 100 kJ, and the activated complex at 180 kJ. What is the activation energy and heat of reaction?</div>
+    <div class="sc-step-label">Step 1 — Which values do we need to calculate?</div>
+    <div class="scenario-opts" id="sc-opts-2">
+      <button class="sc-opt" onclick="checkScenario(2,this,'both')">Both Ea and ΔH from the diagram</button>
+      <button class="sc-opt" onclick="checkScenario(2,this,'only ea')">Only Ea (from Table I)</button>
+      <button class="sc-opt" onclick="checkScenario(2,this,'only dh')">Only ΔH (from Table I)</button>
+    </div>
+    <div class="sc-dir-wrap" id="sc-dir-2" style="display:none">
+      <div class="sc-step-label">Step 2 — What are the correct values?</div>
+      <div class="scenario-opts">
+        <button class="sc-opt" onclick="checkDirection(2,this,'correct')">Ea = 140 kJ; ΔH = +60 kJ (endothermic)</button>
+        <button class="sc-opt" onclick="checkDirection(2,this,'wrong1')">Ea = 80 kJ; ΔH = −60 kJ (exothermic)</button>
+        <button class="sc-opt" onclick="checkDirection(2,this,'wrong2')">Ea = 180 kJ; ΔH = +60 kJ</button>
+      </div>
+    </div>
+    <div class="sc-feedback" id="sc-fb-2"></div>
+  </div>
+
+  <div class="scenario-card" id="sc-card-3">
+    <div class="sc-num">Scenario 4 of 9</div>
+    <div class="scenario-text">For the reaction: 2CO(g) + O₂(g) ⇌ 2CO₂(g) + 566 kJ, the temperature is decreased. What happens to the equilibrium and amount of CO₂?</div>
+    <div class="sc-step-label">Step 1 — Is this reaction exothermic or endothermic?</div>
+    <div class="scenario-opts" id="sc-opts-3">
+      <button class="sc-opt" onclick="checkScenario(3,this,'exothermic')">Exothermic (heat is a product)</button>
+      <button class="sc-opt" onclick="checkScenario(3,this,'endothermic')">Endothermic (heat is a reactant)</button>
+    </div>
+    <div class="sc-dir-wrap" id="sc-dir-3" style="display:none">
+      <div class="sc-step-label">Step 2 — What happens when temperature decreases?</div>
+      <div class="scenario-opts">
+        <button class="sc-opt" onclick="checkDirection(3,this,'forward')">Shift forward → CO₂ increases</button>
+        <button class="sc-opt" onclick="checkDirection(3,this,'reverse')">Shift reverse ← CO₂ decreases</button>
+        <button class="sc-opt" onclick="checkDirection(3,this,'no shift')">No shift</button>
+      </div>
+    </div>
+    <div class="sc-feedback" id="sc-fb-3"></div>
+  </div>
+
+  <div class="scenario-card" id="sc-card-4">
+    <div class="sc-num">Scenario 5 of 9</div>
+    <div class="scenario-text">A catalyst is added to a reaction at equilibrium. What is the effect on the equilibrium position and on ΔH?</div>
+    <div class="sc-step-label">Step 1 — What does a catalyst change in a reaction?</div>
+    <div class="scenario-opts" id="sc-opts-4">
+      <button class="sc-opt" onclick="checkScenario(4,this,'ea')">Lowers activation energy (Ea)</button>
+      <button class="sc-opt" onclick="checkScenario(4,this,'dh')">Changes ΔH</button>
+      <button class="sc-opt" onclick="checkScenario(4,this,'both')">Changes both Ea and ΔH</button>
+    </div>
+    <div class="sc-dir-wrap" id="sc-dir-4" style="display:none">
+      <div class="sc-step-label">Step 2 — What is the effect on equilibrium?</div>
+      <div class="scenario-opts">
+        <button class="sc-opt" onclick="checkDirection(4,this,'no shift')">No shift — equilibrium reached faster but position unchanged</button>
+        <button class="sc-opt" onclick="checkDirection(4,this,'forward')">Shifts forward — more products made</button>
+      </div>
+    </div>
+    <div class="sc-feedback" id="sc-fb-4"></div>
+  </div>
+
+  <div class="scenario-card" id="sc-card-5">
+    <div class="sc-num">Scenario 6 of 9</div>
+    <div class="scenario-text">Which substance has the highest entropy: NaCl(s), NaCl(aq), H₂O(l), or CO₂(g)?</div>
+    <div class="sc-step-label">Step 1 — Which concept helps answer this?</div>
+    <div class="scenario-opts" id="sc-opts-5">
+      <button class="sc-opt" onclick="checkScenario(5,this,'entropy')">Entropy increases: solid → liquid → aq → gas</button>
+      <button class="sc-opt" onclick="checkScenario(5,this,'enthalpy')">Enthalpy of the substances</button>
+      <button class="sc-opt" onclick="checkScenario(5,this,'rate')">Reaction rate factors</button>
+    </div>
+    <div class="sc-dir-wrap" id="sc-dir-5" style="display:none">
+      <div class="sc-step-label">Step 2 — Which has the highest entropy?</div>
+      <div class="scenario-opts">
+        <button class="sc-opt" onclick="checkDirection(5,this,'gas')">CO₂(g) — gas has highest entropy</button>
+        <button class="sc-opt" onclick="checkDirection(5,this,'aq')">NaCl(aq) — aqueous has highest entropy</button>
+        <button class="sc-opt" onclick="checkDirection(5,this,'solid')">NaCl(s) — solid has highest entropy</button>
+      </div>
+    </div>
+    <div class="sc-feedback" id="sc-fb-5"></div>
+  </div>
+
+  <div class="scenario-card" id="sc-card-6">
+    <div class="sc-num">Scenario 7 of 9</div>
+    <div class="scenario-text">For: N₂(g) + 3H₂(g) ⇌ 2NH₃(g) + heat, pressure is increased. Which direction does equilibrium shift?</div>
+    <div class="sc-step-label">Step 1 — How does pressure affect gaseous equilibria?</div>
+    <div class="scenario-opts" id="sc-opts-6">
+      <button class="sc-opt" onclick="checkScenario(6,this,'pressure')">Shift toward side with fewer moles of gas</button>
+      <button class="sc-opt" onclick="checkScenario(6,this,'wrong')">Shift toward side with more moles of gas</button>
+      <button class="sc-opt" onclick="checkScenario(6,this,'catalyst')">Same as adding a catalyst</button>
+    </div>
+    <div class="sc-dir-wrap" id="sc-dir-6" style="display:none">
+      <div class="sc-step-label">Step 2 — Left has 4 moles gas; Right has 2. Shift?</div>
+      <div class="scenario-opts">
+        <button class="sc-opt" onclick="checkDirection(6,this,'forward')">Shift forward → (right) — more NH₃ produced</button>
+        <button class="sc-opt" onclick="checkDirection(6,this,'reverse')">Shift reverse ← (left) — less NH₃ produced</button>
+      </div>
+    </div>
+    <div class="sc-feedback" id="sc-fb-6"></div>
+  </div>
+
+  <div class="scenario-card" id="sc-card-7">
+    <div class="sc-num">Scenario 8 of 9</div>
+    <div class="scenario-text">A reaction in Table I shows: C(s) + O₂(g) → CO₂(g) with ΔH = −393.5 kJ. What is the ΔH if the reverse reaction occurs?</div>
+    <div class="sc-step-label">Step 1 — What happens to ΔH for a reverse reaction?</div>
+    <div class="scenario-opts" id="sc-opts-7">
+      <button class="sc-opt" onclick="checkScenario(7,this,'flip')">The sign of ΔH is flipped (reversed)</button>
+      <button class="sc-opt" onclick="checkScenario(7,this,'same')">ΔH stays the same</button>
+      <button class="sc-opt" onclick="checkScenario(7,this,'double')">ΔH doubles</button>
+    </div>
+    <div class="sc-dir-wrap" id="sc-dir-7" style="display:none">
+      <div class="sc-step-label">Step 2 — What is the ΔH for: CO₂(g) → C(s) + O₂(g)?</div>
+      <div class="scenario-opts">
+        <button class="sc-opt" onclick="checkDirection(7,this,'correct')">+393.5 kJ (endothermic)</button>
+        <button class="sc-opt" onclick="checkDirection(7,this,'wrong')">−393.5 kJ (exothermic)</button>
+        <button class="sc-opt" onclick="checkDirection(7,this,'zero')">0 kJ</button>
+      </div>
+    </div>
+    <div class="sc-feedback" id="sc-fb-7"></div>
+  </div>
+
+  <div class="scenario-card" id="sc-card-8">
+    <div class="sc-num">Scenario 9 of 9</div>
+    <div class="scenario-text">A chunk of zinc reacts slowly with hydrochloric acid. Which change would increase the reaction rate the MOST?</div>
+    <div class="sc-step-label">Step 1 — Which factor would have the greatest impact?</div>
+    <div class="scenario-opts" id="sc-opts-8">
+      <button class="sc-opt" onclick="checkScenario(8,this,'temp')">Increase temperature</button>
+      <button class="sc-opt" onclick="checkScenario(8,this,'sa')">Grind zinc into powder (more surface area)</button>
+      <button class="sc-opt" onclick="checkScenario(8,this,'conc')">Increase HCl concentration</button>
+      <button class="sc-opt" onclick="checkScenario(8,this,'all')">All three would have the same effect</button>
+    </div>
+    <div class="sc-feedback" id="sc-fb-8"></div>
+  </div>
+
+  <div style="display:flex;gap:10px;justify-content:center;margin-top:8px">
+    <button class="qbtn rst" onclick="resetScenarios()">Reset All</button>
+  </div>
+  <div class="sc-score" id="sc-score">
+    <div class="score-n" id="sc-score-n">--</div>
+    <div class="score-m" id="sc-score-m"></div>
+  </div>
+</div>
+
+<!-- ══════════════ QUIZ PANEL ══════════════ -->
+<div class="panel" id="panel-quiz">
+  <div id="quizContainer"></div>
+  <div class="quiz-actions">
+    <button class="qbtn" onclick="submitQuiz()">Submit Answers</button>
+    <button class="qbtn rst" onclick="resetQuiz()">Reset</button>
+  </div>
+  <div class="score-box" id="scoreBox">
+    <div class="score-n" id="scoreN">--</div>
+    <div class="score-m" id="scoreM"></div>
+    <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="qbtn" onclick="reviewMissed()" id="reviewBtn" style="display:none">Review Missed Questions</button>
+      <button class="qbtn rst" onclick="resetQuiz()">Try Again</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PE DIAGRAMS PRACTICE PANEL ══════════════ -->
+<div class="panel" id="panel-math">
+  <div class="section-label">Potential Energy Diagram Practice</div>
+
+  <!-- ── PROBLEM 1 ── Endothermic: react=30, peak=150, prod=90 -->
+  <div class="math-card">
+    <div class="math-lbl">Problem 1</div>
+    <div class="math-q">Use the PE diagram below.<br>(a) Calculate E<sub>a</sub>. &nbsp;(b) Calculate ΔH. &nbsp;(c) Is the reaction exothermic or endothermic?</div>
+    <!-- SVG: total height 220. Y scale: 0 kJ → y=190, 200 kJ → y=30. Scale = 160px / 200kJ = 0.8 px/kJ
+         react=30kJ → y = 190 - 30*0.8 = 166
+         peak=150kJ → y = 190 - 150*0.8 = 70
+         prod=90kJ  → y = 190 - 90*0.8 = 118
+         X layout: axis at x=52. React toe: x=52–145. Rise: 145–215. Peak: 215. Fall: 215–295. Prod toe: 295–440. -->
+    <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:600px;display:block;margin:14px auto 4px;background:#fafffe;border-radius:8px;border:1px solid #c5d8c5">
+      <!-- axes -->
+      <line x1="52" y1="15" x2="52" y2="198" stroke="#555" stroke-width="1.8"/>
+      <line x1="52" y1="198" x2="468" y2="198" stroke="#555" stroke-width="1.8"/>
+      <!-- axis arrowheads -->
+      <polygon points="52,10 48,20 56,20" fill="#555"/>
+      <polygon points="473,198 463,194 463,202" fill="#555"/>
+      <!-- axis labels -->
+      <text x="14" y="110" font-size="11" fill="#555" font-family="Plus Jakarta Sans,sans-serif" transform="rotate(-90,14,110)">Potential Energy (kJ)</text>
+      <text x="260" y="215" text-anchor="middle" font-size="11" fill="#555" font-family="Plus Jakarta Sans,sans-serif">Reaction Progress →</text>
+      <!-- y-axis tick marks and values -->
+      <line x1="48" y1="166" x2="56" y2="166" stroke="#999" stroke-width="1"/>
+      <text x="46" y="169" text-anchor="end" font-size="10" fill="#888" font-family="Plus Jakarta Sans,sans-serif">30</text>
+      <line x1="48" y1="118" x2="56" y2="118" stroke="#999" stroke-width="1"/>
+      <text x="46" y="121" text-anchor="end" font-size="10" fill="#888" font-family="Plus Jakarta Sans,sans-serif">90</text>
+      <line x1="48" y1="70" x2="56" y2="70" stroke="#999" stroke-width="1"/>
+      <text x="46" y="73" text-anchor="end" font-size="10" fill="#888" font-family="Plus Jakarta Sans,sans-serif">150</text>
+      <!-- dashed reference lines -->
+      <line x1="52" y1="166" x2="468" y2="166" stroke="#aac" stroke-width="1" stroke-dasharray="5,4"/>
+      <line x1="52" y1="118" x2="468" y2="118" stroke="#aac" stroke-width="1" stroke-dasharray="5,4"/>
+      <line x1="52" y1="70"  x2="468" y2="70"  stroke="#e88" stroke-width="1" stroke-dasharray="4,4"/>
+      <!-- PE curve: long flat reactant toe → smooth rise → peak → smooth fall → long flat product toe -->
+      <!-- react toe: (62,166)→(140,166), rise: cubic to peak (230,70), fall: cubic to (320,118), prod toe: (320,118)→(455,118) -->
+      <path d="M62,166 L140,166 C165,166 195,70 230,70 C265,70 295,118 320,118 L455,118"
+            stroke="#1b5e20" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+      <!-- reactant label -->
+      <text x="100" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#1b5e20" font-family="Plus Jakarta Sans,sans-serif">Reactants</text>
+      <text x="100" y="167" text-anchor="middle" font-size="10" fill="#1b5e20" font-family="Plus Jakarta Sans,sans-serif">(30 kJ)</text>
+      <!-- product label -->
+      <text x="388" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#2e7d32" font-family="Plus Jakarta Sans,sans-serif">Products</text>
+      <text x="388" y="119" text-anchor="middle" font-size="10" fill="#2e7d32" font-family="Plus Jakarta Sans,sans-serif">(90 kJ)</text>
+      <!-- activated complex star + label -->
+      <text x="230" y="60" text-anchor="middle" font-size="13" fill="#c62828">★</text>
+      <text x="290" y="55" font-size="10" font-weight="700" fill="#c62828" font-family="Plus Jakarta Sans,sans-serif">Activated Complex</text>
+      <text x="290" y="67" font-size="10" fill="#c62828" font-family="Plus Jakarta Sans,sans-serif">(150 kJ)</text>
+      <!-- Ea bracket: from reactant level up to peak, at x=155 -->
+      <line x1="158" y1="166" x2="158" y2="70" stroke="#c62828" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <polygon points="158,68 154,78 162,78" fill="#c62828"/>
+      <polygon points="158,168 154,158 162,158" fill="#c62828"/>
+      <text x="168" y="122" font-size="10" font-weight="700" fill="#c62828" font-family="Plus Jakarta Sans,sans-serif">Ea = ?</text>
+      <!-- ΔH bracket: product to reactant level, at x=420 -->
+      <line x1="425" y1="118" x2="425" y2="166" stroke="#555" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <polygon points="425,116 421,126 429,126" fill="#555"/>
+      <polygon points="425,168 421,158 429,158" fill="#555"/>
+      <text x="432" y="146" font-size="10" font-weight="700" fill="#333" font-family="Plus Jakarta Sans,sans-serif">ΔH = ?</text>
+    </svg>
+    <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px;font-style:italic">Read the diagram, then check your work below.</p>
+    <button class="show-sol" onclick="toggleSol(this)">Show Solution</button>
+    <div class="math-sol">
+      <div class="math-steps">Ea  = peak − reactants  = 150 − 30  = 120 kJ
+ΔH  = products − reactants = 90 − 30   = +60 kJ</div>
+      <div class="math-ans">✓ Ea = 120 kJ &nbsp;|&nbsp; ΔH = +60 kJ &nbsp;|&nbsp; Endothermic — products (90 kJ) are higher than reactants (30 kJ)</div>
+    </div>
+  </div>
+
+  <!-- ── PROBLEM 2 ── Exothermic + catalyst: react=80, peak=200, prod=50; catalyzed peak=160 -->
+  <div class="math-card">
+    <div class="math-lbl">Problem 2</div>
+    <div class="math-q">Use the PE diagram below. The dashed curve shows the same reaction with a catalyst.<br>(a) Calculate E<sub>a</sub>. &nbsp;(b) Calculate ΔH. &nbsp;(c) Is the reaction exothermic or endothermic? &nbsp;(d) If a catalyst lowers E<sub>a</sub> by 40 kJ, what is the new peak energy?</div>
+    <!-- Y scale: 0→y=195, 220→y=25. Range=170px for 220kJ → 0.773 px/kJ
+         react=80  → y = 195 - 80*0.773  = 133
+         peak=200  → y = 195 - 200*0.773 = 41
+         prod=50   → y = 195 - 50*0.773  = 157
+         cat_peak=160 → y = 195 - 160*0.773 = 72  -->
+    <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:600px;display:block;margin:14px auto 4px;background:#fafffe;border-radius:8px;border:1px solid #c5d8c5">
+      <line x1="52" y1="15" x2="52" y2="198" stroke="#555" stroke-width="1.8"/>
+      <line x1="52" y1="198" x2="468" y2="198" stroke="#555" stroke-width="1.8"/>
+      <polygon points="52,10 48,20 56,20" fill="#555"/>
+      <polygon points="473,198 463,194 463,202" fill="#555"/>
+      <text x="14" y="110" font-size="11" fill="#555" font-family="Plus Jakarta Sans,sans-serif" transform="rotate(-90,14,110)">Potential Energy (kJ)</text>
+      <text x="260" y="215" text-anchor="middle" font-size="11" fill="#555" font-family="Plus Jakarta Sans,sans-serif">Reaction Progress →</text>
+      <!-- tick marks -->
+      <line x1="48" y1="133" x2="56" y2="133" stroke="#999" stroke-width="1"/>
+      <text x="46" y="136" text-anchor="end" font-size="10" fill="#888" font-family="Plus Jakarta Sans,sans-serif">80</text>
+      <line x1="48" y1="157" x2="56" y2="157" stroke="#999" stroke-width="1"/>
+      <text x="46" y="160" text-anchor="end" font-size="10" fill="#888" font-family="Plus Jakarta Sans,sans-serif">50</text>
+      <line x1="48" y1="41" x2="56" y2="41" stroke="#999" stroke-width="1"/>
+      <text x="46" y="44" text-anchor="end" font-size="10" fill="#888" font-family="Plus Jakarta Sans,sans-serif">200</text>
+      <line x1="48" y1="72" x2="56" y2="72" stroke="#999" stroke-width="1"/>
+      <text x="46" y="75" text-anchor="end" font-size="10" fill="#888" font-family="Plus Jakarta Sans,sans-serif">160</text>
+      <!-- dashed reference lines -->
+      <line x1="52" y1="133" x2="468" y2="133" stroke="#aac" stroke-width="1" stroke-dasharray="5,4"/>
+      <line x1="52" y1="157" x2="468" y2="157" stroke="#aac" stroke-width="1" stroke-dasharray="5,4"/>
+      <line x1="52" y1="41"  x2="468" y2="41"  stroke="#e88" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="52" y1="72"  x2="468" y2="72"  stroke="#b8a" stroke-width="1" stroke-dasharray="4,3"/>
+      <!-- original curve (solid) -->
+      <path d="M62,133 L140,133 C165,133 195,41 230,41 C265,41 295,157 320,157 L455,157"
+            stroke="#1b5e20" stroke-width="2.8" fill="none"/>
+      <!-- catalyzed curve (dashed purple) -->
+      <path d="M62,133 L140,133 C162,133 198,72 230,72 C262,72 298,157 320,157 L455,157"
+            stroke="#7048e8" stroke-width="2.2" fill="none" stroke-dasharray="8,4"/>
+      <!-- reactant label -->
+      <text x="100" y="121" text-anchor="middle" font-size="11" font-weight="700" fill="#1b5e20" font-family="Plus Jakarta Sans,sans-serif">Reactants</text>
+      <text x="100" y="133" text-anchor="middle" font-size="10" fill="#1b5e20" font-family="Plus Jakarta Sans,sans-serif">(80 kJ)</text>
+      <!-- product label -->
+      <text x="388" y="145" text-anchor="middle" font-size="11" font-weight="700" fill="#2e7d32" font-family="Plus Jakarta Sans,sans-serif">Products</text>
+      <text x="388" y="157" text-anchor="middle" font-size="10" fill="#2e7d32" font-family="Plus Jakarta Sans,sans-serif">(50 kJ)</text>
+      <!-- activated complex original -->
+      <text x="230" y="32" text-anchor="middle" font-size="13" fill="#c62828">★</text>
+      <text x="255" y="30" font-size="10" font-weight="700" fill="#c62828" font-family="Plus Jakarta Sans,sans-serif">A.C. (200 kJ)</text>
+      <!-- activated complex catalyzed -->
+      <text x="230" y="63" text-anchor="middle" font-size="11" fill="#7048e8">★</text>
+      <text x="255" y="63" font-size="10" font-weight="700" fill="#7048e8" font-family="Plus Jakarta Sans,sans-serif">Catalyzed (? kJ)</text>
+      <!-- Ea bracket original -->
+      <line x1="155" y1="133" x2="155" y2="41" stroke="#c62828" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <polygon points="155,39 151,49 159,49" fill="#c62828"/>
+      <polygon points="155,135 151,125 159,125" fill="#c62828"/>
+      <text x="162" y="92" font-size="10" font-weight="700" fill="#c62828" font-family="Plus Jakarta Sans,sans-serif">Ea = ?</text>
+      <!-- ΔH bracket -->
+      <line x1="425" y1="133" x2="425" y2="157" stroke="#555" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <polygon points="425,131 421,141 429,141" fill="#555"/>
+      <polygon points="425,159 421,149 429,149" fill="#555"/>
+      <text x="432" y="149" font-size="10" font-weight="700" fill="#333" font-family="Plus Jakarta Sans,sans-serif">ΔH = ?</text>
+      <!-- legend -->
+      <line x1="62" y1="188" x2="88" y2="188" stroke="#1b5e20" stroke-width="2.5"/>
+      <text x="92" y="191" font-size="9.5" fill="#1b5e20" font-family="Plus Jakarta Sans,sans-serif">Without catalyst</text>
+      <line x1="195" y1="188" x2="221" y2="188" stroke="#7048e8" stroke-width="2" stroke-dasharray="7,3"/>
+      <text x="225" y="191" font-size="9.5" fill="#7048e8" font-family="Plus Jakarta Sans,sans-serif">With catalyst</text>
+    </svg>
+    <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px;font-style:italic">The dashed curve shows the catalyzed pathway. What is the catalyzed peak energy?</p>
+    <button class="show-sol" onclick="toggleSol(this)">Show Solution</button>
+    <div class="math-sol">
+      <div class="math-steps">Ea  = peak − reactants      = 200 − 80  = 120 kJ
+ΔH  = products − reactants  = 50 − 80   = −30 kJ  (exothermic)
+Catalyst lowers Ea by 40 kJ → new Ea = 80 kJ
+New peak = reactants + new Ea = 80 + 80  = 160 kJ</div>
+      <div class="math-ans">✓ Ea = 120 kJ &nbsp;|&nbsp; ΔH = −30 kJ &nbsp;|&nbsp; Exothermic &nbsp;|&nbsp; Catalyzed peak = 160 kJ &nbsp;|&nbsp; ΔH unchanged</div>
+    </div>
+  </div>
+
+  <!-- ── PROBLEM 3 ── Table I / endothermic + reverse reaction: no PE diagram needed, show both curves -->
+  <div class="math-card">
+    <div class="math-lbl">Problem 3 — Table I</div>
+    <div class="math-q">The PE diagram below represents the reaction: <b>N₂(g) + O₂(g) → 2NO(g)</b> from NYS Table I (ΔH = +182.6 kJ).<br>(a) Is this exothermic or endothermic? &nbsp;(b) What is ΔH for the REVERSE reaction? &nbsp;(c) Where does heat appear in the reverse reaction equation?</div>
+    <!-- Y scale: 0→y=195, 250→y=25. Range=170px / 250kJ = 0.68 px/kJ
+         Let reactants (N2+O2) = 40 kJ  → y = 195 - 40*0.68  = 168
+         peak                  = 240 kJ → y = 195 - 240*0.68 = 32
+         products (2NO)        = 40+182.6 ≈ 223 kJ → y = 195 - 223*0.68 = 43
+         Use cleaner: reactants=30, products=213 (Δ=183≈182.6), peak=240
+         react=30 → y=195-30*0.68=175
+         prod=213 → y=195-213*0.68=50
+         peak=240 → y=195-240*0.68=32  -->
+    <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:600px;display:block;margin:14px auto 4px;background:#fafffe;border-radius:8px;border:1px solid #c5d8c5">
+      <line x1="52" y1="15" x2="52" y2="198" stroke="#555" stroke-width="1.8"/>
+      <line x1="52" y1="198" x2="468" y2="198" stroke="#555" stroke-width="1.8"/>
+      <polygon points="52,10 48,20 56,20" fill="#555"/>
+      <polygon points="473,198 463,194 463,202" fill="#555"/>
+      <text x="14" y="110" font-size="11" fill="#555" font-family="Plus Jakarta Sans,sans-serif" transform="rotate(-90,14,110)">Potential Energy (kJ)</text>
+      <text x="260" y="215" text-anchor="middle" font-size="11" fill="#555" font-family="Plus Jakarta Sans,sans-serif">Reaction Progress →</text>
+      <!-- ticks -->
+      <line x1="48" y1="175" x2="56" y2="175" stroke="#999" stroke-width="1"/>
+      <text x="46" y="178" text-anchor="end" font-size="10" fill="#888" font-family="Plus Jakarta Sans,sans-serif">30</text>
+      <line x1="48" y1="50" x2="56" y2="50" stroke="#999" stroke-width="1"/>
+      <text x="46" y="53" text-anchor="end" font-size="10" fill="#888" font-family="Plus Jakarta Sans,sans-serif">213</text>
+      <line x1="48" y1="32" x2="56" y2="32" stroke="#999" stroke-width="1"/>
+      <text x="46" y="35" text-anchor="end" font-size="10" fill="#888" font-family="Plus Jakarta Sans,sans-serif">240</text>
+      <!-- ref lines -->
+      <line x1="52" y1="175" x2="468" y2="175" stroke="#aac" stroke-width="1" stroke-dasharray="5,4"/>
+      <line x1="52" y1="50"  x2="468" y2="50"  stroke="#aac" stroke-width="1" stroke-dasharray="5,4"/>
+      <line x1="52" y1="32"  x2="468" y2="32"  stroke="#e88" stroke-width="1" stroke-dasharray="4,4"/>
+      <!-- curve: reactants(30) toe long, rise to peak(240), fall to products(213) toe long -->
+      <path d="M62,175 L135,175 C160,175 195,32 230,32 C265,32 295,50 320,50 L455,50"
+            stroke="#1565c0" stroke-width="2.8" fill="none"/>
+      <!-- reactant label (N2 + O2) -->
+      <text x="98" y="163" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1565c0" font-family="Plus Jakarta Sans,sans-serif">N₂ + O₂</text>
+      <text x="98" y="175" text-anchor="middle" font-size="10" fill="#1565c0" font-family="Plus Jakarta Sans,sans-serif">(Reactants)</text>
+      <!-- product label (2NO) -->
+      <text x="388" y="38" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c62828" font-family="Plus Jakarta Sans,sans-serif">2 NO</text>
+      <text x="388" y="50" text-anchor="middle" font-size="10" fill="#c62828" font-family="Plus Jakarta Sans,sans-serif">(Products)</text>
+      <!-- peak -->
+      <text x="230" y="23" text-anchor="middle" font-size="12" fill="#555">★</text>
+      <text x="255" y="23" font-size="9.5" fill="#555" font-family="Plus Jakarta Sans,sans-serif">Activated Complex</text>
+      <!-- ΔH bracket: reactants to products, at right -->
+      <line x1="428" y1="175" x2="428" y2="50" stroke="#c62828" stroke-width="1.8" stroke-dasharray="4,3"/>
+      <polygon points="428,48 424,58 432,58" fill="#c62828"/>
+      <polygon points="428,177 424,167 432,167" fill="#c62828"/>
+      <text x="435" y="116" font-size="10" font-weight="700" fill="#c62828" font-family="Plus Jakarta Sans,sans-serif">ΔH = +182.6 kJ</text>
+      <text x="435" y="128" font-size="9" fill="#c62828" font-family="Plus Jakarta Sans,sans-serif">(endothermic)</text>
+      <!-- arrow showing direction of forward reaction -->
+      <text x="230" y="100" text-anchor="middle" font-size="9" fill="#1565c0" font-family="Plus Jakarta Sans,sans-serif" font-style="italic">forward →</text>
+    </svg>
+    <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px;font-style:italic">Products (2NO) are higher energy than reactants — this is the endothermic forward reaction from Table I.</p>
+    <button class="show-sol" onclick="toggleSol(this)">Show Solution</button>
+    <div class="math-sol">
+      <div class="math-steps">(a) Products are higher than reactants → ΔH = +182.6 kJ → ENDOTHERMIC
+    Heat is a reactant: N₂(g) + O₂(g) + 182.6 kJ → 2NO(g)
+
+(b) Reverse reaction: flip the sign of ΔH
+    Reverse ΔH = −182.6 kJ  (exothermic)
+
+(c) Reverse is exothermic → heat is a PRODUCT:
+    2NO(g) → N₂(g) + O₂(g) + 182.6 kJ</div>
+      <div class="math-ans">✓ Forward: Endothermic (+182.6 kJ) &nbsp;|&nbsp; Reverse ΔH = −182.6 kJ &nbsp;|&nbsp; Heat on product side of reverse equation</div>
+    </div>
+  </div>
+
+  <!-- ── PROBLEM 5 ── Exothermic large Ea: react=100, peak=250, prod=40 — calculate Ea for reverse -->
+  <div class="math-card">
+    <div class="math-lbl">Problem 4 — Forward &amp; Reverse</div>
+    <div class="math-q">Use the PE diagram below.<br>(a) Calculate E<sub>a</sub> for the <b>forward</b> reaction. &nbsp;(b) Calculate ΔH. &nbsp;(c) What is E<sub>a</sub> for the <b>reverse</b> reaction? &nbsp;(d) Is the reverse reaction exothermic or endothermic?</div>
+    <!-- Y scale: 0→y=195, 280→y=20. Range=175px / 280kJ = 0.625 px/kJ
+         react=100 → y = 195 - 100*0.625 = 133
+         peak=250  → y = 195 - 250*0.625 = 38
+         prod=40   → y = 195 - 40*0.625  = 170  -->
+    <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:600px;display:block;margin:14px auto 4px;background:#fafffe;border-radius:8px;border:1px solid #c5d8c5">
+      <line x1="52" y1="15" x2="52" y2="198" stroke="#555" stroke-width="1.8"/>
+      <line x1="52" y1="198" x2="468" y2="198" stroke="#555" stroke-width="1.8"/>
+      <polygon points="52,10 48,20 56,20" fill="#555"/>
+      <polygon points="473,198 463,194 463,202" fill="#555"/>
+      <text x="14" y="110" font-size="11" fill="#555" font-family="Plus Jakarta Sans,sans-serif" transform="rotate(-90,14,110)">Potential Energy (kJ)</text>
+      <text x="260" y="215" text-anchor="middle" font-size="11" fill="#555" font-family="Plus Jakarta Sans,sans-serif">Reaction Progress →</text>
+      <!-- ticks -->
+      <line x1="48" y1="133" x2="56" y2="133" stroke="#999" stroke-width="1"/>
+      <text x="46" y="136" text-anchor="end" font-size="10" fill="#888" font-family="Plus Jakarta Sans,sans-serif">100</text>
+      <line x1="48" y1="170" x2="56" y2="170" stroke="#999" stroke-width="1"/>
+      <text x="46" y="173" text-anchor="end" font-size="10" fill="#888" font-family="Plus Jakarta Sans,sans-serif">40</text>
+      <line x1="48" y1="38" x2="56" y2="38" stroke="#999" stroke-width="1"/>
+      <text x="46" y="41" text-anchor="end" font-size="10" fill="#888" font-family="Plus Jakarta Sans,sans-serif">250</text>
+      <!-- ref lines -->
+      <line x1="52" y1="133" x2="468" y2="133" stroke="#aac" stroke-width="1" stroke-dasharray="5,4"/>
+      <line x1="52" y1="170" x2="468" y2="170" stroke="#aac" stroke-width="1" stroke-dasharray="5,4"/>
+      <line x1="52" y1="38"  x2="468" y2="38"  stroke="#e88" stroke-width="1" stroke-dasharray="4,4"/>
+      <!-- curve: react=100 (high start), large rise to peak=250, steep fall to prod=40 (low) -->
+      <path d="M62,133 L135,133 C160,133 195,38 230,38 C265,38 300,170 325,170 L455,170"
+            stroke="#1b5e20" stroke-width="2.8" fill="none"/>
+      <!-- reactant label -->
+      <text x="98" y="121" text-anchor="middle" font-size="11" font-weight="700" fill="#1b5e20" font-family="Plus Jakarta Sans,sans-serif">Reactants</text>
+      <text x="98" y="133" text-anchor="middle" font-size="10" fill="#1b5e20" font-family="Plus Jakarta Sans,sans-serif">(100 kJ)</text>
+      <!-- product label -->
+      <text x="390" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="#2e7d32" font-family="Plus Jakarta Sans,sans-serif">Products</text>
+      <text x="390" y="170" text-anchor="middle" font-size="10" fill="#2e7d32" font-family="Plus Jakarta Sans,sans-serif">(40 kJ)</text>
+      <!-- activated complex -->
+      <text x="230" y="29" text-anchor="middle" font-size="13" fill="#c62828">★</text>
+      <text x="255" y="29" font-size="10" font-weight="700" fill="#c62828" font-family="Plus Jakarta Sans,sans-serif">A.C. (250 kJ)</text>
+      <!-- Ea forward bracket at x=158 -->
+      <line x1="158" y1="133" x2="158" y2="38" stroke="#c62828" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <polygon points="158,36 154,46 162,46" fill="#c62828"/>
+      <polygon points="158,135 154,125 162,125" fill="#c62828"/>
+      <text x="163" y="90" font-size="10" font-weight="700" fill="#c62828" font-family="Plus Jakarta Sans,sans-serif">Ea(fwd) = ?</text>
+      <!-- Ea reverse bracket at x=310 (product level up to peak) -->
+      <line x1="310" y1="170" x2="310" y2="38" stroke="#7048e8" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <polygon points="310,36 306,46 314,46" fill="#7048e8"/>
+      <polygon points="310,172 306,162 314,162" fill="#7048e8"/>
+      <text x="315" y="108" font-size="10" font-weight="700" fill="#7048e8" font-family="Plus Jakarta Sans,sans-serif">Ea(rev) = ?</text>
+      <!-- ΔH bracket at x=425 -->
+      <line x1="425" y1="133" x2="425" y2="170" stroke="#555" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <polygon points="425,131 421,141 429,141" fill="#555"/>
+      <polygon points="425,172 421,162 429,162" fill="#555"/>
+      <text x="432" y="155" font-size="10" font-weight="700" fill="#333" font-family="Plus Jakarta Sans,sans-serif">ΔH = ?</text>
+      <!-- forward/reverse arrows along curve -->
+      <text x="160" y="188" font-size="9" fill="#1b5e20" font-family="Plus Jakarta Sans,sans-serif" font-style="italic">← reverse reaction</text>
+      <text x="285" y="188" font-size="9" fill="#555" font-family="Plus Jakarta Sans,sans-serif" font-style="italic">forward reaction →</text>
+    </svg>
+    <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px;font-style:italic">Hint: E<sub>a</sub>(reverse) = peak − products. The reverse reaction travels the curve right to left.</p>
+    <button class="show-sol" onclick="toggleSol(this)">Show Solution</button>
+    <div class="math-sol">
+      <div class="math-steps">Ea(forward)  = peak − reactants = 250 − 100 = 150 kJ
+ΔH           = products − reactants = 40 − 100  = −60 kJ  (exothermic)
+Ea(reverse)  = peak − products     = 250 − 40  = 210 kJ
+Reverse rxn: products are higher in energy → reverse is ENDOTHERMIC</div>
+      <div class="math-ans">✓ Ea(fwd) = 150 kJ &nbsp;|&nbsp; ΔH = −60 kJ (exothermic) &nbsp;|&nbsp; Ea(rev) = 210 kJ &nbsp;|&nbsp; Reverse = endothermic</div>
+    </div>
+  </div>
+
+  <!-- ── PROBLEM 6 ── Regents trap: two diagrams side-by-side, identify which is exo/endo and which has larger Ea -->
+  <div class="math-card">
+    <div class="math-lbl">Problem 5 — Compare Two Reactions</div>
+    <div class="math-q">The diagrams below show Reaction A and Reaction B.<br>(a) Which reaction is exothermic? &nbsp;(b) Which reaction has the greater activation energy? &nbsp;(c) Which reaction would be faster at the same temperature?</div>
+    <!-- Two side-by-side SVGs in one viewBox
+         Reaction A: react=120, peak=200, prod=50 — exothermic, Ea=80
+         Reaction B: react=40,  peak=190, prod=90 — endothermic, Ea=150
+         Scale each: 0→y=195, 220→y=20. Range=175px/220kJ = 0.795 px/kJ
+         A: react=120→y=99, peak=200→y=36, prod=50→y=155
+         B: react=40→y=163, peak=190→y=44, prod=90→y=123  -->
+    <svg viewBox="0 0 520 230" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:660px;display:block;margin:14px auto 4px;background:#fafffe;border-radius:8px;border:1px solid #c5d8c5">
+      <!-- ── Reaction A (left half) ── -->
+      <text x="130" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#1b5e20" font-family="Plus Jakarta Sans,sans-serif">Reaction A</text>
+      <line x1="38" y1="20" x2="38" y2="200" stroke="#555" stroke-width="1.5"/>
+      <line x1="38" y1="200" x2="238" y2="200" stroke="#555" stroke-width="1.5"/>
+      <polygon points="38,15 34,25 42,25" fill="#555"/>
+      <polygon points="243,200 233,196 233,204" fill="#555"/>
+      <text x="20" y="110" font-size="9" fill="#555" font-family="Plus Jakarta Sans,sans-serif" transform="rotate(-90,20,110)">PE (kJ)</text>
+      <!-- A ticks -->
+      <line x1="34" y1="99" x2="42" y2="99" stroke="#999" stroke-width="1"/>
+      <text x="32" y="102" text-anchor="end" font-size="9" fill="#888" font-family="Plus Jakarta Sans,sans-serif">120</text>
+      <line x1="34" y1="155" x2="42" y2="155" stroke="#999" stroke-width="1"/>
+      <text x="32" y="158" text-anchor="end" font-size="9" fill="#888" font-family="Plus Jakarta Sans,sans-serif">50</text>
+      <line x1="34" y1="36" x2="42" y2="36" stroke="#999" stroke-width="1"/>
+      <text x="32" y="39" text-anchor="end" font-size="9" fill="#888" font-family="Plus Jakarta Sans,sans-serif">200</text>
+      <!-- A ref lines -->
+      <line x1="38" y1="99"  x2="238" y2="99"  stroke="#aac" stroke-width="0.8" stroke-dasharray="4,3"/>
+      <line x1="38" y1="155" x2="238" y2="155" stroke="#aac" stroke-width="0.8" stroke-dasharray="4,3"/>
+      <line x1="38" y1="36"  x2="238" y2="36"  stroke="#e88" stroke-width="0.8" stroke-dasharray="3,3"/>
+      <!-- A curve: exothermic (products lower) -->
+      <path d="M48,99 L98,99 C118,99 140,36 158,36 C176,36 198,155 218,155 L232,155"
+            stroke="#1b5e20" stroke-width="2.5" fill="none"/>
+      <text x="72" y="88" text-anchor="middle" font-size="9" font-weight="700" fill="#1b5e20" font-family="Plus Jakarta Sans,sans-serif">Reactants</text>
+      <text x="72" y="98" text-anchor="middle" font-size="8.5" fill="#1b5e20" font-family="Plus Jakarta Sans,sans-serif">(120 kJ)</text>
+      <text x="225" y="144" text-anchor="middle" font-size="9" font-weight="700" fill="#2e7d32" font-family="Plus Jakarta Sans,sans-serif">Products</text>
+      <text x="225" y="154" text-anchor="middle" font-size="8.5" fill="#2e7d32" font-family="Plus Jakarta Sans,sans-serif">(50 kJ)</text>
+      <text x="158" y="28" text-anchor="middle" font-size="11" fill="#c62828">★</text>
+      <!-- A Ea bracket -->
+      <line x1="112" y1="99" x2="112" y2="36" stroke="#c62828" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <polygon points="112,34 108,44 116,44" fill="#c62828"/>
+      <polygon points="112,101 108,91 116,91" fill="#c62828"/>
+      <text x="117" y="71" font-size="8.5" font-weight="700" fill="#c62828" font-family="Plus Jakarta Sans,sans-serif">Ea=80</text>
+      <!-- A x-axis label -->
+      <text x="138" y="215" text-anchor="middle" font-size="9" fill="#555" font-family="Plus Jakarta Sans,sans-serif">Reaction Progress →</text>
+
+      <!-- ── Reaction B (right half) ── -->
+      <text x="390" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#1565c0" font-family="Plus Jakarta Sans,sans-serif">Reaction B</text>
+      <line x1="278" y1="20" x2="278" y2="200" stroke="#555" stroke-width="1.5"/>
+      <line x1="278" y1="200" x2="508" y2="200" stroke="#555" stroke-width="1.5"/>
+      <polygon points="278,15 274,25 282,25" fill="#555"/>
+      <polygon points="513,200 503,196 503,204" fill="#555"/>
+      <text x="260" y="110" font-size="9" fill="#555" font-family="Plus Jakarta Sans,sans-serif" transform="rotate(-90,260,110)">PE (kJ)</text>
+      <!-- B ticks -->
+      <line x1="274" y1="163" x2="282" y2="163" stroke="#999" stroke-width="1"/>
+      <text x="272" y="166" text-anchor="end" font-size="9" fill="#888" font-family="Plus Jakarta Sans,sans-serif">40</text>
+      <line x1="274" y1="123" x2="282" y2="123" stroke="#999" stroke-width="1"/>
+      <text x="272" y="126" text-anchor="end" font-size="9" fill="#888" font-family="Plus Jakarta Sans,sans-serif">90</text>
+      <line x1="274" y1="44" x2="282" y2="44" stroke="#999" stroke-width="1"/>
+      <text x="272" y="47" text-anchor="end" font-size="9" fill="#888" font-family="Plus Jakarta Sans,sans-serif">190</text>
+      <!-- B ref lines -->
+      <line x1="278" y1="163" x2="508" y2="163" stroke="#aac" stroke-width="0.8" stroke-dasharray="4,3"/>
+      <line x1="278" y1="123" x2="508" y2="123" stroke="#aac" stroke-width="0.8" stroke-dasharray="4,3"/>
+      <line x1="278" y1="44"  x2="508" y2="44"  stroke="#e88" stroke-width="0.8" stroke-dasharray="3,3"/>
+      <!-- B curve: endothermic (products higher) -->
+      <path d="M288,163 L338,163 C358,163 378,44 398,44 C418,44 438,123 458,123 L502,123"
+            stroke="#1565c0" stroke-width="2.5" fill="none"/>
+      <text x="312" y="152" text-anchor="middle" font-size="9" font-weight="700" fill="#1565c0" font-family="Plus Jakarta Sans,sans-serif">Reactants</text>
+      <text x="312" y="162" text-anchor="middle" font-size="8.5" fill="#1565c0" font-family="Plus Jakarta Sans,sans-serif">(40 kJ)</text>
+      <text x="482" y="112" text-anchor="middle" font-size="9" font-weight="700" fill="#c62828" font-family="Plus Jakarta Sans,sans-serif">Products</text>
+      <text x="482" y="122" text-anchor="middle" font-size="8.5" fill="#c62828" font-family="Plus Jakarta Sans,sans-serif">(90 kJ)</text>
+      <text x="398" y="36" text-anchor="middle" font-size="11" fill="#c62828">★</text>
+      <!-- B Ea bracket -->
+      <line x1="352" y1="163" x2="352" y2="44" stroke="#c62828" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <polygon points="352,42 348,52 356,52" fill="#c62828"/>
+      <polygon points="352,165 348,155 356,155" fill="#c62828"/>
+      <text x="357" y="107" font-size="8.5" font-weight="700" fill="#c62828" font-family="Plus Jakarta Sans,sans-serif">Ea=150</text>
+      <!-- B x-axis label -->
+      <text x="393" y="215" text-anchor="middle" font-size="9" fill="#555" font-family="Plus Jakarta Sans,sans-serif">Reaction Progress →</text>
+    </svg>
+    <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px;font-style:italic">Compare the two diagrams carefully before answering each part.</p>
+    <button class="show-sol" onclick="toggleSol(this)">Show Solution</button>
+    <div class="math-sol">
+      <div class="math-steps">(a) Reaction A is EXOTHERMIC — products (50 kJ) are LOWER than reactants (120 kJ)
+    Reaction B is endothermic — products (90 kJ) are HIGHER than reactants (40 kJ)
+
+(b) Reaction B has the greater activation energy
+    Ea(A) = 200 − 120 = 80 kJ
+    Ea(B) = 190 − 40  = 150 kJ  ← larger
+
+(c) Reaction A would be faster — lower Ea means more particles have
+    enough energy to react at the same temperature</div>
+      <div class="math-ans">✓ Exothermic: A &nbsp;|&nbsp; Greater Ea: B (150 kJ vs 80 kJ) &nbsp;|&nbsp; Faster: Reaction A (lower Ea)</div>
+    </div>
+  </div>
+
+  <!-- ── PROBLEM 7 ── Reading an unlabeled diagram: identify parts, no numbers on y-axis -->
+  <div class="math-card">
+    <div class="math-lbl">Problem 6 — Identify the Parts</div>
+    <div class="math-q">The diagram below has no numbers. Use letters A–E to answer the questions.<br>(a) Which letter represents the activated complex? &nbsp;(b) Which arrow represents E<sub>a</sub>? &nbsp;(c) Which arrow represents ΔH? &nbsp;(d) Is this reaction exothermic or endothermic?</div>
+    <!-- Exothermic unlabeled: reactants high, products low, big hump
+         No numbers — just labeled points A-E and arrows 1-4 -->
+    <svg viewBox="0 0 500 230" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:600px;display:block;margin:14px auto 4px;background:#fafffe;border-radius:8px;border:1px solid #c5d8c5">
+      <line x1="52" y1="15" x2="52" y2="200" stroke="#555" stroke-width="1.8"/>
+      <line x1="52" y1="200" x2="468" y2="200" stroke="#555" stroke-width="1.8"/>
+      <polygon points="52,10 48,20 56,20" fill="#555"/>
+      <polygon points="473,200 463,196 463,204" fill="#555"/>
+      <text x="14" y="110" font-size="11" fill="#555" font-family="Plus Jakarta Sans,sans-serif" transform="rotate(-90,14,110)">Potential Energy</text>
+      <text x="260" y="218" text-anchor="middle" font-size="11" fill="#555" font-family="Plus Jakarta Sans,sans-serif">Reaction Progress →</text>
+      <!-- Exothermic curve: react=high(y=90), peak=very high(y=32), prod=low(y=158) -->
+      <path d="M62,90 L130,90 C155,90 190,32 228,32 C266,32 298,158 325,158 L455,158"
+            stroke="#1b5e20" stroke-width="2.8" fill="none"/>
+      <!-- Point labels -->
+      <!-- A = reactant plateau -->
+      <circle cx="96" cy="90" r="5" fill="#1b5e20"/>
+      <text x="96" y="78" text-anchor="middle" font-size="12" font-weight="800" fill="#1b5e20" font-family="Plus Jakarta Sans,sans-serif">A</text>
+      <!-- B = activated complex peak -->
+      <circle cx="228" cy="32" r="5" fill="#c62828"/>
+      <text x="228" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#c62828" font-family="Plus Jakarta Sans,sans-serif">B</text>
+      <!-- C = product plateau -->
+      <circle cx="390" cy="158" r="5" fill="#2e7d32"/>
+      <text x="390" y="173" text-anchor="middle" font-size="12" font-weight="800" fill="#2e7d32" font-family="Plus Jakarta Sans,sans-serif">C</text>
+      <!-- Arrow 1: Ea — from reactant level up to peak, at x=152 -->
+      <line x1="152" y1="90" x2="152" y2="32" stroke="#c62828" stroke-width="1.8"/>
+      <polygon points="152,30 148,40 156,40" fill="#c62828"/>
+      <polygon points="152,92 148,82 156,82" fill="#c62828"/>
+      <text x="130" y="65" font-size="11" font-weight="800" fill="#c62828" font-family="Plus Jakarta Sans,sans-serif">①</text>
+      <!-- Arrow 2: ΔH — from reactant level down to product level, at x=420 -->
+      <line x1="420" y1="90" x2="420" y2="158" stroke="#1565c0" stroke-width="1.8"/>
+      <polygon points="420,160 416,150 424,150" fill="#1565c0"/>
+      <polygon points="420,88 416,98 424,98" fill="#1565c0"/>
+      <text x="430" y="129" font-size="11" font-weight="800" fill="#1565c0" font-family="Plus Jakarta Sans,sans-serif">②</text>
+      <!-- Arrow 3: Ea reverse — from product level up to peak, at x=300 -->
+      <line x1="300" y1="158" x2="300" y2="32" stroke="#7048e8" stroke-width="1.8"/>
+      <polygon points="300,30 296,40 304,40" fill="#7048e8"/>
+      <polygon points="300,160 296,150 304,150" fill="#7048e8"/>
+      <text x="308" y="99" font-size="11" font-weight="800" fill="#7048e8" font-family="Plus Jakarta Sans,sans-serif">③</text>
+      <!-- Dashed reactant level extended -->
+      <line x1="52" y1="90" x2="460" y2="90" stroke="#888" stroke-width="1" stroke-dasharray="5,4"/>
+      <!-- Dashed product level extended -->
+      <line x1="52" y1="158" x2="460" y2="158" stroke="#888" stroke-width="1" stroke-dasharray="5,4"/>
+      <!-- Legend box -->
+      <rect x="60" y="172" width="200" height="22" rx="4" fill="#f0f4f0" stroke="#c5d8c5"/>
+      <text x="70" y="183" font-size="9" fill="#c62828" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">① red</text>
+      <text x="100" y="183" font-size="9" fill="#1565c0" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">② blue</text>
+      <text x="135" y="183" font-size="9" fill="#7048e8" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">③ purple</text>
+      <text x="180" y="183" font-size="9" fill="#1b5e20" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">A B C = points</text>
+    </svg>
+    <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px;font-style:italic">This is a common Regents format — no numbers, just diagram reading.</p>
+    <button class="show-sol" onclick="toggleSol(this)">Show Solution</button>
+    <div class="math-sol">
+      <div class="math-steps">(a) Point B = the activated complex (highest point on the curve — the peak)
+
+(b) Arrow ① (red) = Ea for the forward reaction
+    Ea is measured from the REACTANT level (A) up to the peak (B)
+
+(c) Arrow ② (blue) = ΔH
+    ΔH is measured from the REACTANT level (A) down to the PRODUCT level (C)
+    Going DOWN → ΔH is negative
+
+(d) EXOTHERMIC — products (C) are LOWER than reactants (A)
+    Arrow ② points downward → energy is released</div>
+      <div class="math-ans">✓ Activated complex: B &nbsp;|&nbsp; Ea: arrow ① &nbsp;|&nbsp; ΔH: arrow ② &nbsp;|&nbsp; Exothermic (products lower than reactants)</div>
+    </div>
+  </div>
+
+  <!-- ── PROBLEM 8 ── Multi-step: given Ea and ΔH, find the missing level -->
+  <div class="math-card">
+    <div class="math-lbl">Problem 7 — Work Backwards</div>
+    <div class="math-q">A PE diagram shows an exothermic reaction. You are given: E<sub>a</sub> = 90 kJ and ΔH = −55 kJ. The reactant energy level is 45 kJ.<br>(a) What is the energy of the activated complex (peak)? &nbsp;(b) What is the energy of the products? &nbsp;(c) What is E<sub>a</sub> for the reverse reaction?</div>
+    <!-- react=45, peak=135, prod=-10 → but PE can't be negative in NYS context, so shift up:
+         Let react=70, peak=160, prod=15, Ea=90, ΔH=-55 ✓ -->
+    <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:600px;display:block;margin:14px auto 4px;background:#fafffe;border-radius:8px;border:1px solid #c5d8c5">
+      <line x1="52" y1="15" x2="52" y2="198" stroke="#555" stroke-width="1.8"/>
+      <line x1="52" y1="198" x2="468" y2="198" stroke="#555" stroke-width="1.8"/>
+      <polygon points="52,10 48,20 56,20" fill="#555"/>
+      <polygon points="473,198 463,194 463,202" fill="#555"/>
+      <text x="14" y="110" font-size="11" fill="#555" font-family="Plus Jakarta Sans,sans-serif" transform="rotate(-90,14,110)">Potential Energy (kJ)</text>
+      <text x="260" y="215" text-anchor="middle" font-size="11" fill="#555" font-family="Plus Jakarta Sans,sans-serif">Reaction Progress →</text>
+      <!-- Y scale: 0→195, 180→20. Range=175px/180kJ = 0.972 px/kJ
+           react=70  → y=195-70*0.972  = 127
+           peak=160  → y=195-160*0.972 = 39
+           prod=15   → y=195-15*0.972  = 181  -->
+      <!-- ticks — only reactant labeled, peak and product shown with ? -->
+      <line x1="48" y1="127" x2="56" y2="127" stroke="#999" stroke-width="1"/>
+      <text x="46" y="130" text-anchor="end" font-size="10" fill="#888" font-family="Plus Jakarta Sans,sans-serif">45</text>
+      <line x1="48" y1="39" x2="56" y2="39" stroke="#999" stroke-width="1"/>
+      <text x="46" y="42" text-anchor="end" font-size="10" fill="#c62828" font-family="Plus Jakarta Sans,sans-serif">?</text>
+      <line x1="48" y1="181" x2="56" y2="181" stroke="#999" stroke-width="1"/>
+      <text x="46" y="184" text-anchor="end" font-size="10" fill="#c62828" font-family="Plus Jakarta Sans,sans-serif">?</text>
+      <!-- ref lines -->
+      <line x1="52" y1="127" x2="468" y2="127" stroke="#aac" stroke-width="1" stroke-dasharray="5,4"/>
+      <line x1="52" y1="39"  x2="468" y2="39"  stroke="#fcc" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="52" y1="181" x2="468" y2="181" stroke="#fcc" stroke-width="1" stroke-dasharray="4,4"/>
+      <!-- curve: exothermic, reactants higher than products -->
+      <path d="M62,127 L130,127 C155,127 192,39 228,39 C264,39 300,181 325,181 L455,181"
+            stroke="#1b5e20" stroke-width="2.8" fill="none"/>
+      <!-- reactant label with given value -->
+      <text x="96" y="115" text-anchor="middle" font-size="11" font-weight="700" fill="#1b5e20" font-family="Plus Jakarta Sans,sans-serif">Reactants</text>
+      <text x="96" y="127" text-anchor="middle" font-size="10" fill="#1b5e20" font-family="Plus Jakarta Sans,sans-serif">(45 kJ) ← given</text>
+      <!-- product label unknown -->
+      <text x="390" y="169" text-anchor="middle" font-size="11" font-weight="700" fill="#2e7d32" font-family="Plus Jakarta Sans,sans-serif">Products</text>
+      <text x="390" y="181" text-anchor="middle" font-size="10" fill="#c62828" font-family="Plus Jakarta Sans,sans-serif">(? kJ)</text>
+      <!-- peak label unknown -->
+      <text x="228" y="30" text-anchor="middle" font-size="13" fill="#c62828">★</text>
+      <text x="265" y="30" font-size="10" font-weight="700" fill="#c62828" font-family="Plus Jakarta Sans,sans-serif">A.C. (? kJ)</text>
+      <!-- Given info box -->
+      <rect x="62" y="50" width="175" height="50" rx="6" fill="#fff9f0" stroke="#ffc987"/>
+      <text x="72" y="65" font-size="9.5" font-weight="800" fill="#d9480f" font-family="Plus Jakarta Sans,sans-serif">GIVEN:</text>
+      <text x="72" y="79" font-size="9.5" fill="#333" font-family="Plus Jakarta Sans,sans-serif">Ea = 90 kJ</text>
+      <text x="72" y="92" font-size="9.5" fill="#333" font-family="Plus Jakarta Sans,sans-serif">ΔH = −55 kJ &nbsp;|&nbsp; Reactants = 45 kJ</text>
+    </svg>
+    <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px;font-style:italic">Use the formulas Ea = peak − reactants and ΔH = products − reactants to work backwards.</p>
+    <button class="show-sol" onclick="toggleSol(this)">Show Solution</button>
+    <div class="math-sol">
+      <div class="math-steps">(a) Peak energy (activated complex):
+    Ea = peak − reactants
+    90 = peak − 45
+    peak = 90 + 45 = 135 kJ
+
+(b) Product energy:
+    ΔH = products − reactants
+    −55 = products − 45
+    products = −55 + 45 = −10 kJ
+    → On a Regents diagram: products = −10 kJ
+      (or the diagram would be drawn with products below the zero line)
+
+(c) Ea(reverse) = peak − products = 135 − (−10) = 145 kJ</div>
+      <div class="math-ans">✓ Peak = 135 kJ &nbsp;|&nbsp; Products = −10 kJ &nbsp;|&nbsp; Ea(reverse) = 145 kJ</div>
+    </div>
+  </div>
+
+  <!-- ── PROBLEM 4 ── Symmetric / ΔH=0 + catalyst: react=60, peak=180, prod=60; catalyzed peak=130 -->
+  <div class="math-card">
+    <div class="math-lbl">Problem 8 — Regents Style</div>
+    <div class="math-q">Use the PE diagram below. The dashed curve shows the same reaction with a catalyst added.<br>(a) What is ΔH? &nbsp;(b) What is E<sub>a</sub>? &nbsp;(c) Describe every change the catalyst makes to this diagram.</div>
+    <!-- Y scale: 0→y=195, 200→y=25. Range=170px / 200kJ = 0.85 px/kJ
+         react=60  → y=195-60*0.85  = 144
+         peak=180  → y=195-180*0.85 = 42
+         prod=60   → y=195-60*0.85  = 144  (same as reactants)
+         cat_peak=130 → y=195-130*0.85 = 85  -->
+    <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:600px;display:block;margin:14px auto 4px;background:#fafffe;border-radius:8px;border:1px solid #c5d8c5">
+      <line x1="52" y1="15" x2="52" y2="198" stroke="#555" stroke-width="1.8"/>
+      <line x1="52" y1="198" x2="468" y2="198" stroke="#555" stroke-width="1.8"/>
+      <polygon points="52,10 48,20 56,20" fill="#555"/>
+      <polygon points="473,198 463,194 463,202" fill="#555"/>
+      <text x="14" y="110" font-size="11" fill="#555" font-family="Plus Jakarta Sans,sans-serif" transform="rotate(-90,14,110)">Potential Energy (kJ)</text>
+      <text x="260" y="215" text-anchor="middle" font-size="11" fill="#555" font-family="Plus Jakarta Sans,sans-serif">Reaction Progress →</text>
+      <!-- ticks -->
+      <line x1="48" y1="144" x2="56" y2="144" stroke="#999" stroke-width="1"/>
+      <text x="46" y="147" text-anchor="end" font-size="10" fill="#888" font-family="Plus Jakarta Sans,sans-serif">60</text>
+      <line x1="48" y1="42" x2="56" y2="42" stroke="#999" stroke-width="1"/>
+      <text x="46" y="45" text-anchor="end" font-size="10" fill="#888" font-family="Plus Jakarta Sans,sans-serif">180</text>
+      <line x1="48" y1="85" x2="56" y2="85" stroke="#999" stroke-width="1"/>
+      <text x="46" y="88" text-anchor="end" font-size="10" fill="#888" font-family="Plus Jakarta Sans,sans-serif">130</text>
+      <!-- ref lines -->
+      <line x1="52" y1="144" x2="468" y2="144" stroke="#aac" stroke-width="1" stroke-dasharray="5,4"/>
+      <line x1="52" y1="42"  x2="468" y2="42"  stroke="#e88" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="52" y1="85"  x2="468" y2="85"  stroke="#b8a" stroke-width="1" stroke-dasharray="4,3"/>
+      <!-- original curve (symmetric) -->
+      <path d="M62,144 L135,144 C160,144 195,42 230,42 C265,42 300,144 325,144 L455,144"
+            stroke="#1b5e20" stroke-width="2.8" fill="none"/>
+      <!-- catalyzed curve (dashed purple) -->
+      <path d="M62,144 L135,144 C158,144 198,85 230,85 C262,85 302,144 325,144 L455,144"
+            stroke="#7048e8" stroke-width="2.2" fill="none" stroke-dasharray="8,4"/>
+      <!-- reactant label -->
+      <text x="98" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#1b5e20" font-family="Plus Jakarta Sans,sans-serif">Reactants</text>
+      <text x="98" y="144" text-anchor="middle" font-size="10" fill="#1b5e20" font-family="Plus Jakarta Sans,sans-serif">(60 kJ)</text>
+      <!-- product label -->
+      <text x="390" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#2e7d32" font-family="Plus Jakarta Sans,sans-serif">Products</text>
+      <text x="390" y="144" text-anchor="middle" font-size="10" fill="#2e7d32" font-family="Plus Jakarta Sans,sans-serif">(60 kJ)</text>
+      <!-- original peak -->
+      <text x="230" y="33" text-anchor="middle" font-size="13" fill="#c62828">★</text>
+      <text x="255" y="33" font-size="10" font-weight="700" fill="#c62828" font-family="Plus Jakarta Sans,sans-serif">A.C. (180 kJ)</text>
+      <!-- catalyzed peak -->
+      <text x="230" y="76" text-anchor="middle" font-size="11" fill="#7048e8">★</text>
+      <text x="255" y="76" font-size="10" font-weight="700" fill="#7048e8" font-family="Plus Jakarta Sans,sans-serif">Catalyzed A.C. (? kJ)</text>
+      <!-- Ea bracket original -->
+      <line x1="155" y1="144" x2="155" y2="42" stroke="#c62828" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <polygon points="155,40 151,50 159,50" fill="#c62828"/>
+      <polygon points="155,146 151,136 159,136" fill="#c62828"/>
+      <text x="162" y="97" font-size="10" font-weight="700" fill="#c62828" font-family="Plus Jakarta Sans,sans-serif">Ea = ?</text>
+      <!-- ΔH = 0 callout -->
+      <text x="290" y="170" text-anchor="middle" font-size="10" font-weight="700" fill="#555" font-family="Plus Jakarta Sans,sans-serif">ΔH = products − reactants = ?</text>
+      <!-- legend -->
+      <line x1="62" y1="188" x2="88" y2="188" stroke="#1b5e20" stroke-width="2.5"/>
+      <text x="92" y="191" font-size="9.5" fill="#1b5e20" font-family="Plus Jakarta Sans,sans-serif">Without catalyst</text>
+      <line x1="210" y1="188" x2="236" y2="188" stroke="#7048e8" stroke-width="2" stroke-dasharray="7,3"/>
+      <text x="240" y="191" font-size="9.5" fill="#7048e8" font-family="Plus Jakarta Sans,sans-serif">With catalyst</text>
+    </svg>
+    <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px;font-style:italic">Notice products and reactants are at the same level. What does that tell you about ΔH?</p>
+    <button class="show-sol" onclick="toggleSol(this)">Show Solution</button>
+    <div class="math-sol">
+      <div class="math-steps">ΔH = products − reactants = 60 − 60 = 0 kJ
+    (Neither exothermic nor endothermic — energy in = energy out)
+
+Ea  = peak − reactants = 180 − 60 = 120 kJ
+
+Catalyst (dashed curve) changes:
+  → Peak LOWERS from 180 kJ to 130 kJ
+  → Ea LOWERS from 120 kJ to 70 kJ
+  → Reactant level stays at 60 kJ  (UNCHANGED)
+  → Product level stays at 60 kJ   (UNCHANGED)
+  → ΔH stays at 0 kJ               (UNCHANGED)</div>
+      <div class="math-ans">✓ ΔH = 0 kJ &nbsp;|&nbsp; Ea = 120 kJ &nbsp;|&nbsp; Catalyst lowers only the peak (and Ea) — reactants, products, and ΔH are all unchanged</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ LE CHATELIER PRACTICE PANEL ══════════════ -->
+<div class="panel" id="panel-stp">
+  <div class="section-label">Le Chatelier's Principle — Prediction Practice</div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Use this reaction for all problems: <b>N₂(g) + 3H₂(g) ⇌ 2NH₃(g) + heat</b></p>
+  <div class="math-card">
+    <div class="math-lbl">Practice 1</div>
+    <div class="math-q">More H₂ is added to the system. (a) Which direction does equilibrium shift? (b) What happens to [NH₃]? (c) What happens to [N₂]?</div>
+    <button class="show-sol" onclick="toggleSol(this)">Show Solution</button>
+    <div class="math-sol">
+      <div class="math-steps">ADD H₂ (reactant) → shift AWAY from reactant side → shift RIGHT (forward)
+(a) Shift: → forward (right)
+(b) [NH₃] INCREASES (system makes more product)
+(c) [N₂] DECREASES (consumed as reaction shifts forward)</div>
+      <div class="math-ans">✓ Forward shift → [NH₃] increases, [N₂] decreases</div>
+    </div>
+  </div>
+  <div class="math-card">
+    <div class="math-lbl">Practice 2</div>
+    <div class="math-q">Temperature is increased. (a) Is heat a reactant or product here? (b) Direction of shift? (c) What happens to [NH₃]?</div>
+    <button class="show-sol" onclick="toggleSol(this)">Show Solution</button>
+    <div class="math-sol">
+      <div class="math-steps">This is EXOTHERMIC: N₂ + 3H₂ → 2NH₃ + HEAT
+Heat is a PRODUCT. Increase T = add more "product" (heat)
+→ Shift AWAY from products → shift LEFT (reverse)
+(b) Shift: ← reverse (left)
+(c) [NH₃] DECREASES</div>
+      <div class="math-ans">✓ Exothermic + ↑T → shift left → [NH₃] decreases, [N₂] and [H₂] increase</div>
+    </div>
+  </div>
+  <div class="math-card">
+    <div class="math-lbl">Practice 3</div>
+    <div class="math-q">Pressure is increased. (a) Count the moles of gas on each side. (b) Direction of shift? (c) What happens to [NH₃]?</div>
+    <button class="show-sol" onclick="toggleSol(this)">Show Solution</button>
+    <div class="math-sol">
+      <div class="math-steps">Left side gas moles: N₂(1) + H₂(3) = 4 moles gas
+Right side gas moles: NH₃(2) = 2 moles gas
+↑ Pressure → shift toward FEWER moles of gas → shift RIGHT
+(b) Shift: → forward (right)
+(c) [NH₃] INCREASES</div>
+      <div class="math-ans">✓ ↑ Pressure (4 moles → 2 moles) → shift right → [NH₃] increases</div>
+    </div>
+  </div>
+  <div class="math-card">
+    <div class="math-lbl">Practice 4 — NH₃ removed</div>
+    <div class="math-q">NH₃ is continuously removed from the reaction vessel. (a) Direction of shift? (b) What happens to [N₂] and [H₂]? (c) Why is this industrially useful?</div>
+    <button class="show-sol" onclick="toggleSol(this)">Show Solution</button>
+    <div class="math-sol">
+      <div class="math-steps">REMOVE NH₃ (product) → shift TOWARD the side you took from → shift RIGHT
+(a) Shift: → forward (right)
+(b) [N₂] and [H₂] DECREASE (consumed making more NH₃)
+(c) Continuously removing product drives reaction forward,
+    maximizing ammonia yield — used in the Haber Process!</div>
+      <div class="math-ans">✓ Remove product → shift right → less N₂ and H₂, constantly making more NH₃</div>
+    </div>
+  </div>
+  <div class="math-card">
+    <div class="math-lbl">Practice 5 — Mixed Stress</div>
+    <div class="math-q">For the ENDOTHERMIC reaction: N₂(g) + O₂(g) + 182.6 kJ ⇌ 2NO(g), temperature is decreased. (a) Is heat a reactant or product? (b) Direction of shift? (c) What happens to [NO]?</div>
+    <button class="show-sol" onclick="toggleSol(this)">Show Solution</button>
+    <div class="math-sol">
+      <div class="math-steps">ENDOTHERMIC: heat is a REACTANT (on left side)
+Decrease T = REMOVE "reactant" (heat)
+→ Shift TOWARD the side you removed from → shift LEFT
+(b) Shift: ← reverse (left)
+(c) [NO] DECREASES</div>
+      <div class="math-ans">✓ Endothermic + ↓T → shift left → [NO] decreases, [N₂] and [O₂] increase</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ REFERENCE TABLES PANEL ══════════════ -->
+<div class="panel" id="panel-ref">
+  <div class="section-label">NYS Reference Tables — Unit 10</div>
+  <div class="rt-box">
+    <h3>Table I — Heats of Reaction at 101.3 kPa and 298 K</h3>
+    <table class="rt">
+      <thead><tr><th>Reaction</th><th>ΔH (kJ)</th><th>Type</th></tr></thead>
+      <tbody>
+        <tr><td>CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(g)</td><td>−802.5</td><td>Exothermic</td></tr>
+        <tr><td>C₃H₈(g) + 5O₂(g) → 3CO₂(g) + 4H₂O(g)</td><td>−2219.2</td><td>Exothermic</td></tr>
+        <tr><td>2C₈H₁₈(l) + 25O₂(g) → 16CO₂(g) + 18H₂O(g)</td><td>−10943</td><td>Exothermic</td></tr>
+        <tr><td>2CO(g) + O₂(g) → 2CO₂(g)</td><td>−566.0</td><td>Exothermic</td></tr>
+        <tr><td>C(s) + O₂(g) → CO₂(g)</td><td>−393.5</td><td>Exothermic</td></tr>
+        <tr><td>2H₂(g) + O₂(g) → 2H₂O(l)</td><td>−571.6</td><td>Exothermic</td></tr>
+        <tr><td>N₂(g) + O₂(g) → 2NO(g)</td><td>+182.6</td><td>Endothermic</td></tr>
+        <tr><td>CO₂(g) + H₂O(g) → H₂CO₃(aq)</td><td>−22.5</td><td>Exothermic</td></tr>
+        <tr><td>N₂(g) + 2O₂(g) → 2NO₂(g)</td><td>+67.7</td><td>Endothermic</td></tr>
+        <tr><td>2NH₃(g) → N₂(g) + 3H₂(g)</td><td>+91.8</td><td>Endothermic</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:11px;color:var(--muted);margin-top:8px">*ΔH values are based on molar quantities in the equations. A minus sign indicates an exothermic reaction.</p>
+  </div>
+  <div class="rt-box">
+    <h3>Le Chatelier's Quick Reference — Stress &amp; Shift Summary</h3>
+    <table class="rt">
+      <thead><tr><th>Stress Applied</th><th>Shift Direction</th><th>Rule</th></tr></thead>
+      <tbody>
+        <tr><td>Add reactant</td><td>→ Forward (right)</td><td>Shift away from added substance</td></tr>
+        <tr><td>Remove reactant</td><td>← Reverse (left)</td><td>Shift toward removed substance</td></tr>
+        <tr><td>Add product</td><td>← Reverse (left)</td><td>Shift away from added substance</td></tr>
+        <tr><td>Remove product</td><td>→ Forward (right)</td><td>Shift toward removed substance</td></tr>
+        <tr><td>↑ Temperature (exo rxn)</td><td>← Reverse (left)</td><td>Heat = product; adding product shifts left</td></tr>
+        <tr><td>↓ Temperature (exo rxn)</td><td>→ Forward (right)</td><td>Heat = product; removing product shifts right</td></tr>
+        <tr><td>↑ Temperature (endo rxn)</td><td>→ Forward (right)</td><td>Heat = reactant; adding reactant shifts right</td></tr>
+        <tr><td>↓ Temperature (endo rxn)</td><td>← Reverse (left)</td><td>Heat = reactant; removing reactant shifts left</td></tr>
+        <tr><td>↑ Pressure (gases)</td><td>Toward fewer moles gas</td><td>Count gaseous coefficients only</td></tr>
+        <tr><td>↓ Pressure (gases)</td><td>Toward more moles gas</td><td>Count gaseous coefficients only</td></tr>
+        <tr><td>Add catalyst</td><td>No shift</td><td>Reaches equilibrium faster; position unchanged</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="rt-box">
+    <h3>PE Diagram Key Terms Quick Reference</h3>
+    <table class="rt">
+      <thead><tr><th>Term</th><th>Definition</th><th>How to Find It</th></tr></thead>
+      <tbody>
+        <tr><td>Activation Energy (Ea)</td><td>Minimum energy needed to start reaction</td><td>Peak energy − reactant energy</td></tr>
+        <tr><td>Heat of Reaction (ΔH)</td><td>Net energy change of reaction</td><td>Product energy − reactant energy</td></tr>
+        <tr><td>Activated Complex</td><td>Highest energy, temporary arrangement at peak</td><td>Top of the "hill" on diagram</td></tr>
+        <tr><td>Exothermic</td><td>Products lower than reactants</td><td>ΔH is negative (−)</td></tr>
+        <tr><td>Endothermic</td><td>Products higher than reactants</td><td>ΔH is positive (+)</td></tr>
+        <tr><td>Catalyst Effect</td><td>Lowers Ea; same ΔH and reactant/product levels</td><td>Lower peak, same start/end points</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════ TEACHER MODE PANEL ══════════════ -->
+<div class="panel" id="panel-teacher">
+  <div class="section-label">Teacher Mode — Common Student Misconceptions</div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Use during instruction to preemptively address where students go wrong.</p>
+
+  <div class="teacher-card">
+    <h3><span class="badge b-blue">Equilibrium</span></h3>
+    <div class="misconception">
+      <h4>Misconception: "At equilibrium, reactants and products are equal in concentration."</h4>
+      <p>Students confuse "equal rates" with "equal concentrations." They think equilibrium means 50/50 of each substance.</p>
+      <div class="correction">Fix: Emphasize that the RATES of forward and reverse reactions are equal — not the amounts. Show the N₂O₄ ⇌ 2NO₂ graph where product concentration stays at a higher level than reactant at equilibrium.</div>
+    </div>
+    <div class="misconception">
+      <h4>Misconception: "At equilibrium, the reaction has stopped."</h4>
+      <p>Students think equilibrium = no more reaction occurring — a static state.</p>
+      <div class="correction">Fix: Explicitly use the word "dynamic equilibrium" and the ant analogy. Both forward and reverse reactions continue at equal rates. The concentrations look flat on a graph because production = consumption, not because nothing is happening.</div>
+    </div>
+  </div>
+
+  <div class="teacher-card">
+    <h3><span class="badge b-orange">Le Chatelier's</span></h3>
+    <div class="misconception">
+      <h4>Misconception: "Increasing temperature always shifts equilibrium forward."</h4>
+      <p>Students default to "more temperature = faster reaction = more products" without considering exo/endo.</p>
+      <div class="correction">Fix: Make them write heat as either a reactant or product FIRST. Once heat is placed in the equation, apply the concentration rule. "Where does heat live? Left (endo) = treat like a reactant. Right (exo) = treat like a product."</div>
+    </div>
+    <div class="misconception">
+      <h4>Misconception: "A catalyst shifts equilibrium forward."</h4>
+      <p>Students think a catalyst = more products because it speeds up the reaction.</p>
+      <div class="correction">Fix: A catalyst speeds both forward AND reverse equally. It's like making the road wider — traffic (reactions) moves faster in both directions. The ratio of reactants to products at equilibrium is unchanged.</div>
+    </div>
+  </div>
+
+  <div class="teacher-card">
+    <h3><span class="badge b-purple">PE Diagrams</span></h3>
+    <div class="misconception">
+      <h4>Misconception: "The Ea is measured from the reactant line to the top of the hill."</h4>
+      <p>Actually correct! But students often read Ea as the absolute height of the peak, not the difference.</p>
+      <div class="correction">Fix: Show explicitly with numbers: if reactants = 40 kJ and peak = 160 kJ, then Ea = 160 − 40 = 120 kJ. NOT 160. Have students practice calculating from labeled diagrams before taking the test.</div>
+    </div>
+    <div class="misconception">
+      <h4>Misconception: "A catalyst changes ΔH."</h4>
+      <p>Students sketch a catalyst and lower both the peak AND the product level.</p>
+      <div class="correction">Fix: Show side-by-side diagrams — original vs. catalyzed. Only the peak drops. Reactant and product energy levels are identical. ΔH = same. Ea = different (lower).</div>
+    </div>
+  </div>
+
+  <div class="teacher-card">
+    <h3><span class="badge b-teal">Entropy</span></h3>
+    <div class="misconception">
+      <h4>Misconception: "All exothermic reactions are spontaneous."</h4>
+      <p>Students memorize "exo = spontaneous" without understanding entropy's role.</p>
+      <div class="correction">Fix: For Regents purposes, spontaneity is favored by both negative ΔH (exothermic) AND increasing entropy. Use examples: melting ice above 0°C is endothermic but spontaneous because of entropy increase. Temperature matters!</div>
+    </div>
+  </div>
+
+  <div class="teacher-card">
+    <h3><span class="badge b-red">Kinetics</span></h3>
+    <div class="misconception">
+      <h4>Misconception: "Increasing pressure increases the rate for all reactions."</h4>
+      <p>Students apply the pressure rule universally without considering the state of matter.</p>
+      <div class="correction">Fix: Pressure only affects GASES. The reason: increasing pressure compresses gas particles closer together, increasing collision frequency. For liquids and solids, particles are already essentially touching — pressure has no meaningful effect on rate.</div>
+    </div>
+    <div class="misconception">
+      <h4>Misconception: "A faster reaction produces more product."</h4>
+      <p>Students confuse rate (how fast) with yield (how much).</p>
+      <div class="correction">Fix: Rate and yield are independent. A catalyst makes a reaction faster (higher rate) but produces the same amount of product (same yield). A change in temperature can affect both rate AND equilibrium position — but these are separate effects.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PRINT CHEAT SHEET PANEL ══════════════ -->
+<div class="panel" id="panel-print">
+  <div class="section-label">Print Cheat Sheet</div>
+  <div class="print-preview">
+    <h2>Unit 10: Kinetics &amp; Equilibrium — NYS Chemistry Regents</h2>
+    <div class="print-sub">Quick Reference Card — Dr. Sacrestano Chemistry</div>
+    <div class="print-grid">
+      <div class="print-row">
+        <div class="pr-badge" style="background:#c8e6c9;color:#1b5e20">Collision Theory</div>
+        <div class="pr-formula">Effective = Energy + Orientation</div>
+        <div class="pr-desc">More effective collisions = faster reaction rate</div>
+      </div>
+      <div class="print-row">
+        <div class="pr-badge" style="background:#c8e6c9;color:#1b5e20">6 Rate Factors</div>
+        <div class="pr-formula">T, [conc], P(g), SA, type, catalyst</div>
+        <div class="pr-desc">All increase rate by increasing effective collisions</div>
+      </div>
+      <div class="print-row">
+        <div class="pr-badge" style="background:#fff9c4;color:#f57f17">ΔH</div>
+        <div class="pr-formula">ΔH = H(products) − H(reactants)</div>
+        <div class="pr-desc">Negative = exothermic; Positive = endothermic</div>
+      </div>
+      <div class="print-row">
+        <div class="pr-badge" style="background:#f3e5f5;color:#6a1b9a">Activation Energy</div>
+        <div class="pr-formula">Ea = peak − reactant energy</div>
+        <div class="pr-desc">Catalyst lowers Ea; ΔH unchanged</div>
+      </div>
+      <div class="print-row">
+        <div class="pr-badge" style="background:#fce4ec;color:#c62828">Table I Reverse</div>
+        <div class="pr-formula">Reverse rxn → flip sign of ΔH</div>
+        <div class="pr-desc">Exothermic becomes endothermic and vice versa</div>
+      </div>
+      <div class="print-row">
+        <div class="pr-badge" style="background:#e8f5e9;color:#1b5e20">Entropy Order</div>
+        <div class="pr-formula">solid &lt; liquid &lt; aq &lt; gas</div>
+        <div class="pr-desc">Spontaneous: exothermic AND entropy increases</div>
+      </div>
+      <div class="print-row">
+        <div class="pr-badge" style="background:#c5f6fa;color:#0c8599">Equilibrium</div>
+        <div class="pr-formula">Rate(fwd) = Rate(rev)</div>
+        <div class="pr-desc">Dynamic; concentrations constant, not zero</div>
+      </div>
+      <div class="print-row">
+        <div class="pr-badge" style="background:#ffe8cc;color:#d9480f">Le Chatelier</div>
+        <div class="pr-formula">ADD → shift away; REMOVE → shift toward</div>
+        <div class="pr-desc">Temp: treat heat as reactant (endo) or product (exo)</div>
+      </div>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨 Print This Cheat Sheet</button>
+  </div>
+</div>
+
+</div><!-- end .main -->
+
+<!-- ── FLOATING ACTION BUTTONS ── -->
+<div class="fab-group">
+  <button class="fab fab-ref" onclick="showPanel('ref',null);window.scrollTo({top:0,behavior:'smooth'})" title="Reference Tables">📋 Ref Tables</button>
+  <button class="fab fab-theme" onclick="toggleTheme()" id="themeBtn" title="Toggle day/night mode">🌙</button>
+</div>
+
+<script>
+// ── NAVIGATION ─────────────────────────────────────────────────────────────
+function showPanel(id, btn) {
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.remove('active');});
+  var panel = document.getElementById('panel-'+id);
+  if (panel) panel.classList.add('active');
+  if (btn) btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── DAY / NIGHT TOGGLE ────────────────────────────────────────────────────
+function toggleTheme() {
+  var isDark = document.body.classList.toggle('dark');
+  document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌙';
+}
+
+// ── REAL WORLD TOGGLE ─────────────────────────────────────────────────────
+var openRWBtn = null, openRWPanel = null;
+function toggleRW(btn) {
+  var panel = btn.nextElementSibling, isOpen = panel.classList.contains('open');
+  if (!isOpen && openRWPanel && openRWPanel !== panel) {
+    openRWPanel.classList.remove('open');
+    if (openRWBtn) { openRWBtn.classList.remove('open'); openRWBtn.textContent = '🌍 Real World'; }
+  }
+  panel.classList.toggle('open', !isOpen);
+  btn.classList.toggle('open', !isOpen);
+  btn.textContent = isOpen ? '🌍 Real World' : '✕ Real World';
+  openRWPanel = isOpen ? null : panel;
+  openRWBtn   = isOpen ? null : btn;
+}
+
+
+var currentExpanded = null;
+function openLB(svgId) {
+  if (currentExpanded){currentExpanded.remove();currentExpanded=null;}
+  var svg=document.getElementById(svgId); if(!svg) return;
+  var card=svg.closest('.viz-card');
+  var capEl=card?card.querySelector('.viz-cap'):null;
+  var cap=capEl?capEl.textContent.replace('click to enlarge','').trim():'';
+  var box=document.createElement('div'); box.className='viz-expanded';
+  box.innerHTML='<div class="close-expand" onclick="closeExpand()">&#x2715;</div>'+svg.outerHTML+(cap?'<div class="exp-cap">'+cap+'</div>':'');
+  var row=card?card.closest('.viz-row'):null;
+  var anchor=row||card;
+  if(anchor&&anchor.parentNode) anchor.parentNode.insertBefore(box,anchor.nextSibling);
+  currentExpanded=box; box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function closeExpand(){if(currentExpanded){currentExpanded.remove();currentExpanded=null;}}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeExpand();});
+
+// ── DIG DEEPER ─────────────────────────────────────────────────────────────
+var openDigBtn=null, openDigPanel=null;
+function toggleDig(btn){
+  var panel=btn.nextElementSibling, isOpen=panel.classList.contains('open');
+  if(!isOpen&&openDigPanel&&openDigPanel!==panel){openDigPanel.classList.remove('open');if(openDigBtn){openDigBtn.classList.remove('open');openDigBtn.textContent='+ Dig Deeper';}}
+  panel.classList.toggle('open',!isOpen); btn.classList.toggle('open',!isOpen);
+  btn.textContent=isOpen?'+ Dig Deeper':'- Close';
+  openDigPanel=isOpen?null:panel; openDigBtn=isOpen?null:btn;
+}
+
+// ── PROGRESS TRACKER ───────────────────────────────────────────────────────
+var reviewed={};
+var lawIds=['collision','factors','enthalpy','pediagram','catalyst','entropy','equilibrium','lechat'];
+function markReviewed(lawId){
+  if(reviewed[lawId]) return; reviewed[lawId]=true;
+  var badge=document.getElementById('ptb-'+lawId); if(badge) badge.classList.add('done');
+  var count=lawIds.filter(function(l){return reviewed[l];}).length;
+  document.getElementById('ptBar').style.width=Math.round(count/lawIds.length*100)+'%';
+  document.getElementById('ptLabel').textContent=count+' / '+lawIds.length+' topics reviewed';
+}
+
+// ── MATH SOLUTIONS ─────────────────────────────────────────────────────────
+function toggleSol(btn){
+  var sol=btn.nextElementSibling, open=sol.classList.contains('open');
+  sol.classList.toggle('open',!open); btn.textContent=open?'Show Solution':'Hide Solution';
+}
+
+// ── SCENARIOS ──────────────────────────────────────────────────────────────
+var TOTAL_SCENARIOS=9;
+var scenarioAnswers=['temperature','concentration','both','exothermic','ea','entropy','pressure','flip','temp'];
+var scenarioDir=['increases','forward','correct','forward','no shift','gas','forward','correct',null];
+var scenarioExps=[
+  'Temperature increases the energy AND frequency of collisions — both factors increase the rate.',
+  'Adding N₂ (a reactant) shifts equilibrium away from the reactant side — forward toward products.',
+  'Ea = peak − reactants = 180−40 = 140 kJ. ΔH = products − reactants = 100−40 = +60 kJ (endothermic).',
+  'Heat is on the product side — this reaction is exothermic.',
+  'A catalyst lowers activation energy only — it does NOT change ΔH, reactant/product levels, or equilibrium position.',
+  'Entropy increases: solid → liquid → aqueous → gas. CO₂(g) has the highest entropy.',
+  'Increasing pressure shifts equilibrium toward the side with FEWER moles of gas (left=4, right=2 → shift right).',
+  'For a reverse reaction in Table I, the sign of ΔH is flipped. Original: −393.5 kJ → Reverse: +393.5 kJ.',
+  'All three (temperature, surface area, concentration) increase the reaction rate, but temperature has the greatest effect because it increases both collision frequency AND energy.'
+];
+var dirExps=[
+  'Rate increases — more energy means more particles meet the activation energy threshold.',
+  'System shifts forward (→) to use up the added reactant (N₂), making more NH₃.',
+  'Ea = 140 kJ (peak−reactants). ΔH = +60 kJ (products−reactants). Positive = endothermic.',
+  'Decreasing temperature removes heat (a product) → shift toward product side (forward →) → more CO₂.',
+  'Catalyst adds speed equally to both directions — equilibrium position is unchanged.',
+  'CO₂(g) — gases have the highest entropy of all phases.',
+  'Left side has 4 moles gas, right has 2. Increasing pressure shifts toward fewer moles → forward (→) → more NH₃.',
+  '+393.5 kJ — reverse reaction is endothermic. Heat is now absorbed as a reactant.',
+  null
+];
+var scCorrect=0, scAnswered=0;
+
+function checkScenario(i, btn, ans){
+  var opts=document.querySelectorAll('#sc-opts-'+i+' .sc-opt');
+  opts.forEach(function(o){o.classList.add('disabled');});
+  var correct=scenarioAnswers[i];
+  var fb=document.getElementById('sc-fb-'+i);
+  if(ans===correct){
+    btn.classList.add('correct'); scCorrect++;
+    var dirWrap=document.getElementById('sc-dir-'+i);
+    if(dirWrap&&scenarioDir[i]!==null){
+      dirWrap.style.display='block';
+      fb.classList.add('open'); fb.classList.add('correct');
+      fb.textContent='Correct concept! Now predict what happens:';
+    } else {
+      scAnswered++;
+      fb.classList.add('open'); fb.classList.add('correct');
+      fb.textContent='Correct! '+scenarioExps[i];
+      checkIfAllDone();
+    }
+  } else {
+    btn.classList.add('wrong'); scAnswered++;
+    opts.forEach(function(o){
+      if((o.getAttribute('onclick')||'').indexOf("'"+correct+"'")!==-1) o.classList.add('correct');
+    });
+    fb.classList.add('open'); fb.classList.add('wrong');
+    fb.textContent='Not quite. '+scenarioExps[i];
+    checkIfAllDone();
+  }
+}
+
+function checkDirection(i, btn, ans){
+  var dirWrap=document.getElementById('sc-dir-'+i);
+  var dirOpts=dirWrap?dirWrap.querySelectorAll('.sc-opt'):[];
+  dirOpts.forEach(function(o){o.classList.add('disabled');});
+  var correct=scenarioDir[i];
+  var fb=document.getElementById('sc-fb-'+i);
+  scAnswered++;
+  if(ans===correct){
+    btn.classList.add('correct'); fb.classList.remove('wrong');
+    fb.classList.add('correct'); fb.textContent='Perfect! '+(dirExps[i]||scenarioExps[i]);
+  } else {
+    btn.classList.add('wrong'); scCorrect--;
+    dirOpts.forEach(function(o){
+      if((o.getAttribute('onclick')||'').indexOf("'"+correct+"'")!==-1) o.classList.add('correct');
+    });
+    fb.classList.remove('correct'); fb.classList.add('wrong');
+    fb.textContent='Not quite on step 2. '+(dirExps[i]||scenarioExps[i]);
+  }
+  checkIfAllDone();
+}
+
+function checkIfAllDone(){
+  if(scAnswered<TOTAL_SCENARIOS) return;
+  var sc=document.getElementById('sc-score'); sc.classList.add('open');
+  var pct=Math.round(scCorrect/TOTAL_SCENARIOS*100);
+  document.getElementById('sc-score-n').textContent=scCorrect+'/'+TOTAL_SCENARIOS;
+  document.getElementById('sc-score-m').textContent=pct+'% \u2014 '+(
+    pct>=89?'You can identify AND apply every Unit 10 concept \u2014 Regents ready!':
+    pct>=67?'Good instincts. Review the ones you missed.':
+    'Keep practicing \u2014 these patterns will click with repetition.');
+  sc.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function resetScenarios(){
+  scCorrect=0; scAnswered=0;
+  for(var i=0;i<TOTAL_SCENARIOS;i++){
+    var opts=document.querySelectorAll('#sc-opts-'+i+' .sc-opt');
+    if(opts) opts.forEach(function(o){o.classList.remove('correct','wrong','disabled');});
+    var dirWrap=document.getElementById('sc-dir-'+i);
+    if(dirWrap){dirWrap.style.display='none'; dirWrap.querySelectorAll('.sc-opt').forEach(function(o){o.classList.remove('correct','wrong','disabled');});}
+    var fb=document.getElementById('sc-fb-'+i);
+    if(fb){fb.classList.remove('open','correct','wrong');fb.textContent='';}
+  }
+  document.getElementById('sc-score').classList.remove('open');
+}
+
+// ── QUIZ DATA ──────────────────────────────────────────────────────────────
+var quizData=[
+  {q:"Which two factors determine whether a collision between reactant particles is effective?",
+   opts:["Temperature and concentration","Proper energy and proper orientation","Surface area and pressure","Type of reactant and catalyst"],
+   ans:1,exp:"An effective collision requires particles to collide with sufficient energy (≥ Ea) AND at the correct orientation (angle). Both conditions must be met."},
+  {q:"Which factor increases reaction rate by increasing the NUMBER of particles?",
+   opts:["Increasing temperature","Using a catalyst","Increasing concentration","Increasing surface area"],
+   ans:2,exp:"Increasing concentration puts more particles in the same space — more particles means more collisions per second, increasing reaction rate."},
+  {q:"A PE diagram shows reactants at 50 kJ, products at 110 kJ, and the activated complex at 200 kJ. What is the activation energy?",
+   opts:["200 kJ","150 kJ","110 kJ","60 kJ"],
+   ans:1,exp:"Ea = peak − reactants = 200 − 50 = 150 kJ. Always subtract the reactant energy from the peak energy."},
+  {q:"For the reaction C(s) + O₂(g) → CO₂(g) + 393.5 kJ, the heat of the REVERSE reaction is:",
+   opts:["−393.5 kJ (exothermic)","0 kJ","−786 kJ","+ 393.5 kJ (endothermic)"],
+   ans:3,exp:"Reversing a reaction flips the sign of ΔH. The original is exothermic (−393.5 kJ), so the reverse is endothermic (+393.5 kJ). Heat is now a reactant."},
+  {q:"Which correctly describes a catalyst's effect on a PE diagram?",
+   opts:["Lowers both Ea and ΔH","Lowers Ea only; ΔH unchanged","Lowers ΔH only; Ea unchanged","Raises Ea to speed up the reaction"],
+   ans:1,exp:"A catalyst lowers activation energy (Ea) by providing an alternate lower-energy pathway. The reactant and product energy levels — and therefore ΔH — remain the same."},
+  {q:"Which sample has the highest entropy?",
+   opts:["NaCl(s)","H₂O(l)","CO₂(g)","NaCl(aq)"],
+   ans:2,exp:"Entropy order: solid < liquid < aqueous < gas. CO₂(g) is a gas and has the most disorder (highest entropy) of all four options."},
+  {q:"At equilibrium, which statement is TRUE?",
+   opts:["The concentrations of reactants and products are equal","The reaction has stopped completely","The rate of the forward reaction equals the rate of the reverse reaction","No reactants remain"],
+   ans:2,exp:"Equilibrium means Rate(forward) = Rate(reverse). The concentrations are constant (not necessarily equal), and both reactions are still occurring. This is dynamic equilibrium."},
+  {q:"For: N₂(g) + 3H₂(g) ⇌ 2NH₃(g) + heat, what happens when temperature is INCREASED?",
+   opts:["Shift forward — more NH₃ produced","Shift reverse — less NH₃ produced","No shift in equilibrium","Shift forward because temperature increases rate"],
+   ans:1,exp:"This is exothermic — heat is a product. Increasing temperature adds 'heat' (a product) to the system. Le Chatelier's: ADD product → shift left (reverse) → less NH₃ produced."},
+  {q:"For: N₂(g) + 3H₂(g) ⇌ 2NH₃(g) + heat, pressure is increased. What happens?",
+   opts:["Shift left — more gas moles on right","Shift right — fewer gas moles on right","No shift since catalyst is needed","Shift left because H₂ is removed"],
+   ans:1,exp:"Left side: 1+3=4 moles of gas. Right side: 2 moles of gas. Increasing pressure shifts toward fewer moles of gas → shift right (forward) → more NH₃ made."},
+  {q:"Which change would NOT shift a chemical equilibrium?",
+   opts:["Adding a reactant","Changing temperature","Adding a catalyst","Changing concentration of a product"],
+   ans:2,exp:"A catalyst speeds up both forward and reverse reactions equally — it does NOT shift the equilibrium position. It only helps the system reach equilibrium faster."},
+  {q:"The reaction N₂(g) + O₂(g) + 182.6 kJ ⇌ 2NO(g) is at equilibrium. If NO is removed, what happens?",
+   opts:["Equilibrium shifts left — more N₂ and O₂ produced","Equilibrium shifts right — more NO produced","No change in equilibrium","Reaction rate decreases"],
+   ans:1,exp:"Removing NO (a product) shifts equilibrium TOWARD the side that was removed — shift right (forward) → more NO is produced. System tries to replace what was removed."},
+  {q:"A student wants to increase reaction rate AND shift equilibrium to produce more products in an exothermic reaction. Which change achieves BOTH goals?",
+   opts:["Increase temperature","Add a catalyst","Decrease temperature","Increase concentration of a reactant"],
+   ans:3,exp:"Increasing reactant concentration increases rate AND shifts equilibrium forward (right) toward more products. Temperature increase speeds rate but SHIFTS LEFT for exothermic reactions. A catalyst doesn't shift equilibrium."}
+];
+
+function buildQuiz(){
+  var c=document.getElementById('quizContainer'); c.innerHTML='';
+  var L=['A','B','C','D'];
+  for(var qi=0;qi<quizData.length;qi++){
+    (function(qi){
+      var q=quizData[qi], d=document.createElement('div'); d.className='q-card';
+      var opts='';
+      for(var oi=0;oi<q.opts.length;oi++){
+        opts+='<div class="q-opt" data-qi="'+qi+'" data-oi="'+oi+'" onclick="selOpt(this)"><span class="opt-l">'+L[oi]+'</span>'+q.opts[oi]+'</div>';
+      }
+      d.innerHTML='<div class="q-num">Question '+(qi+1)+' of '+quizData.length+'</div><div class="q-txt">'+q.q+'</div><div class="q-opts" id="opts-'+qi+'">'+opts+'</div><div class="q-fb" id="fb-'+qi+'"></div>';
+      c.appendChild(d);
+    })(qi);
+  }
+  document.getElementById('scoreBox').classList.remove('open');
+}
+function selOpt(el){
+  var qi=el.getAttribute('data-qi');
+  document.querySelectorAll('#opts-'+qi+' .q-opt').forEach(function(o){o.style.borderColor='';delete o.dataset.selected;});
+  el.style.borderColor='#1b5e20'; el.dataset.selected='true';
+}
+function submitQuiz(){
+  var score=0;
+  for(var qi=0;qi<quizData.length;qi++){
+    var q=quizData[qi];
+    var opts=document.querySelectorAll('#opts-'+qi+' .q-opt'), chosen=-1;
+    opts.forEach(function(o,oi){if(o.dataset.selected==='true')chosen=oi;});
+    opts.forEach(function(o,oi){
+      o.classList.add('disabled'); o.style.borderColor='';
+      if(oi===q.ans) o.classList.add('correct');
+      else if(oi===chosen&&chosen!==q.ans) o.classList.add('wrong');
+    });
+    var fb=document.getElementById('fb-'+qi); fb.classList.add('open');
+    if(chosen===q.ans){score++;fb.classList.add('correct');fb.textContent='Correct! '+q.exp;}
+    else{fb.classList.add('wrong');fb.textContent=(chosen===-1?'No answer. ':'Incorrect. ')+q.exp;}
+  }
+  var pct=Math.round(score/quizData.length*100);
+  document.getElementById('scoreN').textContent=score+'/'+quizData.length;
+  document.getElementById('scoreM').textContent=pct+'% \u2014 '+(
+    pct>=90?'Outstanding \u2014 Regents ready!':
+    pct>=75?'Great work. Review the ones you missed.':
+    pct>=60?'Good effort. More review will lock it in.':
+    'Keep going \u2014 you\'ve got this.');
+  document.getElementById('scoreBox').classList.add('open');
+  document.getElementById('scoreBox').scrollIntoView({behavior:'smooth',block:'center'});
+  if(score<quizData.length){var rb=document.getElementById('reviewBtn');if(rb)rb.style.display='inline-block';}
+}
+function resetQuiz(){buildQuiz();var rb=document.getElementById('reviewBtn');if(rb)rb.style.display='none';window.scrollTo({top:0,behavior:'smooth'});}
+function reviewMissed(){
+  var first=null;
+  for(var qi=0;qi<quizData.length;qi++){var fb=document.getElementById('fb-'+qi);if(fb&&fb.classList.contains('wrong')){if(!first)first=document.getElementById('opts-'+qi);}}
+  if(first)first.closest('.q-card').scrollIntoView({behavior:'smooth',block:'center'});
+}
+buildQuiz();
+
+// ── LEVEL UP ──────────────────────────────────────────────────────────────
+function toggleLevelUp(btn) {
+  var panel=btn.nextElementSibling, open=panel.classList.contains('open');
+  panel.classList.toggle('open',!open);
+  btn.classList.toggle('open',!open);
+  btn.textContent=open?'⬆ Level Up':'▼ Level Up';
+}
+
+var cards=[
+  {q:"What is kinetics?",a:"The study of the <strong>rate (speed)</strong> at which chemical reactions occur. Kinetics explains what makes some reactions fast and others slow."},
+  {q:"What are the two requirements for an effective collision?",a:"1. <strong>Proper energy</strong> — particles must collide with at least the activation energy (Ea).<br>2. <strong>Proper orientation</strong> — particles must hit at the correct angle."},
+  {q:"What is activation energy (Ea)?",a:"The <strong>minimum energy</strong> required for a reaction to occur. On a PE diagram: <span class='form'>Ea = peak energy − reactant energy</span>"},
+  {q:"Name all 6 factors that affect reaction rate.",a:"1. Type of reactant (ionic = faster, covalent = slower)<br>2. Concentration<br>3. Temperature<br>4. Pressure (gases only)<br>5. Surface area<br>6. Catalyst"},
+  {q:"Why does increasing temperature increase reaction rate?",a:"Higher temperature means particles move <strong>faster</strong> — more collisions occur per second AND particles collide with more energy. Both frequency AND energy of collisions increase."},
+  {q:"Why does pressure only affect gases?",a:"Increasing pressure compresses gas particles into less space, putting them closer together and increasing collision frequency. Liquids and solids are already essentially incompressible."},
+  {q:"What is the formula for ΔH (heat of reaction)?",a:"<span class='form'>ΔH = H(products) − H(reactants)</span>Negative ΔH = exothermic. Positive ΔH = endothermic."},
+  {q:"In an endothermic reaction, where does energy appear in the equation?",a:"Energy appears as a <strong>reactant</strong> (on the left side):<br>A + B + energy → C + D<br>ΔH is positive (+)"},
+  {q:"In an exothermic reaction, where does energy appear in the equation?",a:"Energy appears as a <strong>product</strong> (on the right side):<br>A + B → C + D + energy<br>ΔH is negative (−)"},
+  {q:"How do you find ΔH for a reverse reaction from Table I?",a:"<strong>Flip the sign</strong> of ΔH.<br>If original: ΔH = −393.5 kJ (exothermic)<br>Reverse: ΔH = +393.5 kJ (endothermic)"},
+  {q:"What is the activated complex?",a:"The <strong>highest energy, temporary</strong> arrangement of atoms at the peak of a PE diagram. Bonds from reactants are partially broken; bonds in products are partially formed. It can go forward (products) or backward (reactants)."},
+  {q:"How does a catalyst affect a PE diagram?",a:"A catalyst <strong>lowers the activation energy (Ea)</strong> — the peak is lower. The reactant and product energy levels stay the same, so <strong>ΔH is unchanged</strong>. Only the peak drops."},
+  {q:"What is entropy (S)?",a:"A measure of the <strong>randomness or disorder</strong> in a system. The more possible arrangements of particles = higher entropy.<br><span class='form'>solid &lt; liquid &lt; aq &lt; gas</span>"},
+  {q:"What two factors favor a spontaneous reaction?",a:"1. <strong>Exothermic</strong> (negative ΔH) — releases energy<br>2. <strong>Increase in entropy</strong> (more disorder in products)<br>A reaction with both is most spontaneous."},
+  {q:"Define equilibrium.",a:"When both the <strong>forward and reverse</strong> reactions occur at the same rate. Concentrations of reactants and products are constant. Dynamic — reactions are still happening.<br><span class='form'>Rate(fwd) = Rate(rev)</span>"},
+  {q:"What is Le Chatelier's Principle?",a:"If a <strong>stress</strong> is imposed on a system at equilibrium, the system shifts to <strong>counteract</strong> that stress and restore equilibrium.<br><span class='form'>ADD → shift away | REMOVE → shift toward</span>"},
+  {q:"For an exothermic reaction at equilibrium, what happens when temperature is INCREASED?",a:"Heat is a <strong>product</strong> in exothermic reactions. Increasing temperature = adding a product → shift <strong>left (←)</strong> = less product made, more reactants."},
+  {q:"For an endothermic reaction at equilibrium, what happens when temperature is DECREASED?",a:"Heat is a <strong>reactant</strong> in endothermic reactions. Decreasing temperature = removing a reactant → shift <strong>left (←)</strong> = less product made."},
+  {q:"What happens to equilibrium when pressure is increased?",a:"System shifts toward the side with <strong>fewer moles of gas</strong>. Count only gaseous species in coefficients. Only applies to gases — no effect on liquids/solids."},
+  {q:"CALCULATE: PE diagram shows reactants = 30 kJ, peak = 170 kJ, products = 80 kJ. Find Ea and ΔH.",a:"<span class='form'>Ea = 170 − 30 = 140 kJ</span><span class='form'>ΔH = 80 − 30 = +50 kJ</span>Endothermic (products higher than reactants)"},
+  {q:"CALCULATE: Table I shows 2H₂(g) + O₂(g) → 2H₂O(l), ΔH = −571.6 kJ. What is ΔH if water decomposes? 2H₂O(l) → 2H₂(g) + O₂(g)?",a:"Reverse the reaction → flip the sign:<br><span class='form'>ΔH = +571.6 kJ (endothermic)</span>Heat is now a reactant in the decomposition."},
+  {q:"CALCULATE: N₂ + 3H₂ ⇌ 2NH₃ + heat. Left has 4 moles gas; right has 2. Pressure doubles. Which way does equilibrium shift and what happens to [NH₃]?",a:"Increasing pressure → shift toward <strong>fewer</strong> moles of gas.<br>4 moles (left) vs. 2 moles (right) → shift <strong>right (→)</strong><br><span class='form'>[NH₃] increases</span>"}
+];
+var cur=0, deck=cards.slice(), flipped=false, gotCards={}, learnCards={}, isDrillMode=false;
+
+function renderCard(i){
+  document.getElementById('fcCard').classList.remove('flipped'); flipped=false;
+  setTimeout(function(){
+    document.getElementById('fcQ').innerHTML=deck[i].q;
+    document.getElementById('fcA').innerHTML=deck[i].a;
+    var pct=Math.round((i+1)/deck.length*100);
+    document.getElementById('fcBar').style.width=pct+'%';
+    document.getElementById('fcNum').textContent=(isDrillMode?'Drill \u2014 ':'')+'Card '+(i+1)+' of '+deck.length;
+    document.getElementById('fcBadge').textContent=(i+1)+' / '+deck.length;
+    document.getElementById('fcSortBtns').style.display='none';
+  },200);
+}
+function flipCard(){flipped=!flipped;document.getElementById('fcCard').classList.toggle('flipped',flipped);if(flipped)document.getElementById('fcSortBtns').style.display='flex';}
+function nextCard(){cur=(cur+1)%deck.length;renderCard(cur);}
+function prevCard(){cur=(cur-1+deck.length)%deck.length;renderCard(cur);}
+function shuffleCards(){
+  isDrillMode=false; deck=cards.slice();
+  for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=deck[i];deck[i]=deck[j];deck[j]=t;}
+  cur=0; renderCard(0);
+}
+function markCard(status){
+  var q=deck[cur].q;
+  if(status==='got'){gotCards[q]=true;delete learnCards[q];}
+  else{learnCards[q]=true;delete gotCards[q];}
+  updateCounts(); nextCard();
+}
+function updateCounts(){
+  var g=Object.keys(gotCards).length, l=Object.keys(learnCards).length;
+  document.getElementById('gotCount').textContent=g;
+  document.getElementById('learnCount').textContent=l;
+  document.getElementById('drillN').textContent=l;
+  document.getElementById('drillBtn').className='fc-drill-btn'+(l>0?' show':'');
+}
+function drillWeak(){
+  var w=cards.filter(function(c){return learnCards[c.q];});
+  if(!w.length) return;
+  isDrillMode=true; deck=w; cur=0; renderCard(0);
+}
+function addCustomCard(){
+  var q=document.getElementById('newCardQ').value.trim();
+  var a=document.getElementById('newCardA').value.trim();
+  if(!q||!a){alert('Please fill in both fields.');return;}
+  var c={q:q,a:a}; cards.push(c); deck.push(c);
+  document.getElementById('newCardQ').value='';
+  document.getElementById('newCardA').value='';
+  document.getElementById('fcNum').textContent='Card added! '+deck.length+' cards total.';
+  setTimeout(function(){renderCard(cur);},1500);
+}
+document.addEventListener('keydown',function(e){
+  var fc=document.getElementById('panel-flashcards');
+  if(!fc||!fc.classList.contains('active')) return;
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA') return;
+  if(e.key==='ArrowRight') nextCard();
+  else if(e.key==='ArrowLeft') prevCard();
+  else if(e.key===' '||e.key==='Enter'){e.preventDefault();flipCard();}
+});
+renderCard(0);
+</script>
+</body>
+</html>
